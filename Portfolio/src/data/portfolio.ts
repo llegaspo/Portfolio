@@ -70,7 +70,7 @@ export const PROFILE = {
   headline:
     "I build production web platforms end to end — from Next.js and NestJS architecture down to the deployment, DNS, and integrations that keep them running.",
   summary:
-    "I work across the stack on real client systems: re-engineering an AI-generated prototype into a scalable Nx monorepo at Old.St Labs, building and shipping live commercial sites at iSupply Group, and delivering freelance web applications since 2021. I care about clean architecture, honest data modeling, and interfaces that hold up on every device.",
+    "I work across the stack on real client systems and independent products: re-engineering an AI-generated prototype into a scalable Nx monorepo at Old.St Labs, shipping commercial sites at iSupply Group, and building privacy-first browser tools for images and documents. I care about clean architecture, honest data modeling, and interfaces that hold up on every device.",
   location: "Lahug, Cebu City, Philippines",
   email: "jed.lordy123@gmail.com",
   phone: "+63 992 474 0456",
@@ -98,11 +98,11 @@ export const METRICS: Metric[] = [
       "Freelance delivery since 2021, then engineering roles at iSupply Group and Old.St Labs.",
   },
   {
-    value: "5 live sites",
+    value: "8 live sites",
     label: "Shipped and publicly reachable",
     short: "shipped",
     detail:
-      "isupplyseo.com.au, isupplyelectrical.com.au, scratchhq.au, bigliftcrane.com.au, and getnifty.xyz.",
+      "Commercial client work plus image.fedder.dev, sengptr.fedder.dev, and note.fedder.dev.",
   },
   {
     value: "1.36",
@@ -213,6 +213,110 @@ export const EXPERIENCES: Experience[] = [
 ];
 
 export const PROJECTS: FeaturedProject[] = [
+  {
+    id: "luma-convert",
+    title: "Luma Convert",
+    subtitle: "Privacy-first batch image conversion in the browser",
+    summary:
+      "Built a full image conversion workspace with browser-side WASM processing, batch compression, editing, smart renaming, and an optional secured SFTP workflow for live websites.",
+    date: "Independent · 2026",
+    role: "Creator + Full-Stack Engineer",
+    tags: ["Live Site", "WebAssembly", "Web Workers", "SFTP"],
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "wasm-vips",
+      "Web Workers",
+      "IndexedDB",
+      "SFTP",
+      "Playwright",
+    ],
+    features: [
+      "Private batch conversion and compression across JPEG, PNG, WebP, AVIF, HEIC, TIFF, GIF, and BMP",
+      "A bounded Web Worker pool for responsive WASM processing, with resize, metadata, presets, editing, and AI-assisted naming controls",
+      "A secured remote workflow that scans SFTP sites, converts selected assets in place, and safely rewrites supported HTML and CSS references",
+    ],
+    challenges:
+      "Image work is both CPU-heavy and format-dependent, but the interface still has to remain responsive. I moved processing into a bounded worker pool, handled unsupported codecs per item instead of failing the batch, and kept local files inside the browser. The remote workflow required a different safety model: encrypted credentials, SSH host-key verification, path confinement, hard resource limits, backups, and conservative reference rewriting.",
+    description:
+      "Luma Convert is a privacy-first image workspace for converting, compressing, resizing, editing, and renaming files in batches. Its default workflow runs locally in the browser with wasm-vips, Web Workers, IndexedDB-backed presets, and ZIP or direct-folder output. I also built an optional server-side SFTP workflow for optimizing assets on an existing website, with encrypted credentials, host-key pinning, restricted remote roots, collision-safe output, and backed-up HTML/CSS reference updates.",
+    image: "/luma-convert.png",
+    liveUrl: "https://image.fedder.dev",
+    githubUrl: "https://github.com/llegaspo/image-converter-web",
+    domain: "image.fedder.dev",
+    category: "Web Application",
+    internalCaseStudy: true,
+  },
+  {
+    id: "jassynote",
+    title: "JassyNote",
+    subtitle: "Lecture slides turned into compact, printable paper notes",
+    summary:
+      "Built a local document studio that lays out lecture-slide PDFs as print-ready handouts and exports them to PDF, editable or exact DOCX, editable PPTX, and PNG.",
+    date: "Independent · 2026",
+    role: "Creator + Full-Stack Engineer",
+    tags: ["Live Site", "PDF", "Document Export", "Privacy"],
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "PDF.js",
+      "pdf-lib",
+      "DOCX",
+      "PptxGenJS",
+      "Playwright",
+    ],
+    features: [
+      "Deterministic A4 and Letter layouts with one to four columns, multiple slide flows, and automatic readability fallbacks",
+      "Local PDF rendering that preserves annotations and highlights without uploading the source document",
+      "PDF, editable and exact-appearance DOCX, editable PPTX, and PNG ZIP exports with configurable paper styling",
+    ],
+    challenges:
+      "A PDF describes final page geometry, while Word and PowerPoint expect editable document objects. I built a point-based layout engine and an export pipeline that preserves text and supported images as editable elements where possible, then falls back to localized rendered layers for vectors, masks, clipping, and other geometry Office formats cannot safely reproduce.",
+    description:
+      "JassyNote turns lecture-slide PDFs into compact handouts designed for printing and annotation. Everything in the standard workflow stays in browser memory: PDF.js renders the source, a deterministic layout engine arranges slides across configurable paper sizes and flows, and the export layer produces print-ready PDF or PNG alongside compatible DOCX and PPTX formats. The responsive workspace also supports deck-matched paper colors, ruled or grid backgrounds, spacing controls, and automatic column reduction when a layout would become unreadable.",
+    image: "/jassynote.png",
+    liveUrl: "https://note.fedder.dev",
+    githubUrl: "https://github.com/llegaspo/JassyNote-Web",
+    domain: "note.fedder.dev",
+    category: "Web Application",
+    internalCaseStudy: true,
+  },
+  {
+    id: "sengptr",
+    title: "Sengptr",
+    subtitle: "Terminal-inspired documentation for a browser-driven ChatGPT CLI",
+    summary:
+      "Designed and built a statically generated documentation site for Sengptr, covering installation, browser-based authentication, CLI workflows, configuration, architecture, and troubleshooting.",
+    date: "Independent · 2026",
+    role: "Creator + Software Engineer",
+    tags: ["Live Site", "Developer Tool", "Documentation", "CLI"],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Python",
+      "Playwright",
+      "Chromium",
+      "Static Generation",
+    ],
+    features: [
+      "Searchable, statically generated documentation for installation, usage, configuration, architecture, and troubleshooting",
+      "Responsive terminal-inspired interface with persistent dark and light themes and copyable command examples",
+      "Documentation grounded in the Sengptr CLI's dedicated Chromium profile, interactive and one-shot modes, piped input, attachments, and conversation controls",
+    ],
+    challenges:
+      "Sengptr depends on a rendered web interface rather than a stable API, so the documentation has to explain the tool's limits as clearly as its capabilities. I structured the site around task-focused guides, kept commands aligned with the implementation, and made authentication, account limits, browser challenges, and selector fragility explicit instead of hiding those tradeoffs.",
+    description:
+      "Sengptr is an independent, unofficial CLI that uses a dedicated Chromium profile to work with a user's existing ChatGPT web account. I built its documentation site as a fast, statically generated Next.js experience with full-text navigation, copyable commands, responsive guides, and a persistent theme. The content covers browser-based sign-in, interactive and one-off prompts, piped input, file attachments, reusable configuration, conversation history, generated files, and the architecture and troubleshooting details behind the browser automation.",
+    image: "/sengptr.png",
+    liveUrl: "https://sengptr.fedder.dev",
+    githubUrl: "https://github.com/llegaspo/sengpt-",
+    domain: "sengptr.fedder.dev",
+    category: "Developer Tool",
+    internalCaseStudy: true,
+  },
   {
     id: "project-pulse",
     title: "Project Pulse",
@@ -495,6 +599,9 @@ export const PROJECTS: FeaturedProject[] = [
 
 /** Ordering for the home page project grid — most technically significant first. */
 export const FEATURED_PROJECT_IDS = [
+  "luma-convert",
+  "jassynote",
+  "sengptr",
   "project-pulse",
   "isupply-seo",
   "scratch-hq",
