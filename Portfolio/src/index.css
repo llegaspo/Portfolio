@@ -89,6 +89,13 @@
     color: var(--color-ink);
   }
 
+  .button-outline {
+    padding: 13px 24px;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    color: var(--color-ink);
+  }
+
   .button-row {
     display: flex;
     flex-wrap: wrap;
@@ -719,6 +726,134 @@
 
   .project-all {
     margin-top: 28px;
+  }
+}
+
+@layer components {
+  /* Résumé */
+  .resume {
+    max-width: 884px;
+    margin: 0 auto;
+    padding: 40px 18px 72px;
+
+    @media (width > 900px) {
+      padding-inline: 32px;
+    }
+  }
+
+  .resume h1 {
+    margin: 36px 0 8px;
+    color: var(--color-jeep-blue);
+    font: 400 clamp(44px, 7vw, 66px) / 0.95 var(--font-sign);
+  }
+
+  .resume h2 {
+    margin: 34px 0 12px;
+    padding-bottom: 5px;
+    border-bottom: 3px solid var(--color-ink);
+    font: 400 32px/1 var(--font-sign);
+  }
+
+  .resume h3 {
+    font-weight: 700;
+  }
+
+  .resume a:not(.button) {
+    color: var(--color-jeep-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+  }
+
+  .resume-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    justify-content: space-between;
+  }
+
+  .resume-heading > p {
+    color: var(--color-jeep-red);
+    font-weight: 600;
+  }
+
+  .resume article + article {
+    margin-top: 22px;
+  }
+
+  .resume ul {
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+
+  .resume li {
+    margin-top: 5px;
+  }
+
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+
+  @media print {
+    .topbar,
+    .resume .button-row {
+      display: none;
+    }
+
+    .resume,
+    .resume :is(h1, h2, h3, p, a:not(.button)) {
+      color: #000;
+    }
+
+    .resume {
+      max-width: none;
+      padding: 0;
+      font-size: 10pt;
+      line-height: 1.32;
+    }
+
+    .resume h1 {
+      margin: 0 0 3pt;
+      font: 700 20pt/1.1 var(--font-read);
+    }
+
+    .resume h2 {
+      margin: 10pt 0 5pt;
+      padding-bottom: 2pt;
+      border-bottom-width: 1pt;
+      font: 700 12pt/1.2 var(--font-read);
+      break-after: avoid;
+    }
+
+    .resume a:not(.button) {
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .resume-contact {
+      gap: 0 12pt;
+    }
+
+    /* A job's heading stays with its first bullet. */
+    .resume-heading {
+      break-after: avoid;
+    }
+
+    .resume li {
+      margin-top: 2pt;
+      break-inside: avoid;
+    }
+
+    .resume article + article {
+      margin-top: 7pt;
+    }
   }
 }
 

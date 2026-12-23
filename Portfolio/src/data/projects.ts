@@ -219,7 +219,12 @@ export const PROJECTS: Project[] = [
     builtWith: ["React", "Hygraph", "Animation", "JavaScript", "Content UI"],
     hardest:
       "Keeping a motion-heavy experience polished without making it noisy or hard to follow. The work centered on animation performance, timing, and smoother transitions.",
-    image: { src: "/getNifty.webp", width: 2940, height: 1912 },
+    image: {
+      src: "/work/get-nifty-1600.webp",
+      srcSet: "/work/get-nifty-800.webp 800w, /work/get-nifty-1600.webp 1600w",
+      width: 1600,
+      height: 966,
+    },
     passenger: 2,
     status: "No longer online",
   },

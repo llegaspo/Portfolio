@@ -9,7 +9,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "resume": "node scripts/make-resume.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { FaDownload, FaExternalLinkAlt } from "react-icons/fa";
-import PageHeader from "../components/layout/pageHeader";
+import TopBar from "../components/layout/topBar";
 import {
   ACTIVITIES,
   EDUCATION,
@@ -8,155 +7,130 @@ import {
   PROFILE,
   SKILL_GROUPS,
 } from "../data/portfolio";
+import { getProject, type Project } from "../data/projects";
+import { usePageTitle } from "../lib/usePageTitle";
 
-function ResumeSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+const PROJECTS = ["jassynote", "luma-convert"]
+  .map(getProject)
+  .filter((project): project is Project => project !== undefined);
+
+const withoutProtocol = (url: string) => url.replace(/^https?:\/\//, "");
+
+function ResumeSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="border-t border-white/10 pt-4 first:border-t-0 first:pt-0">
-      <h2 className="mb-3 text-center font-mono text-[11px] font-bold tracking-[0.18em] text-accent-300 uppercase">
-        {title}
-      </h2>
+    <section>
+      <h2>{title}</h2>
       {children}
     </section>
   );
 }
 
+/** `pnpm resume` prints this page to public/resume.pdf. Run it after any change here. */
 export default function Resume() {
+  usePageTitle("Résumé");
+
   return (
     <>
-      <PageHeader />
-
-      <main className="min-h-screen text-slate-100">
-      <div className="mx-auto max-w-[1280px] px-4 pt-6 pb-16 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-end gap-3">
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-white/12 px-4 py-2 text-sm text-slate-300 transition-colors hover:border-white/30 hover:text-white"
-            >
-              <FaExternalLinkAlt size={12} />
-              Open PDF
-            </a>
-            <a
-              href={PROFILE.resumeUrl}
-              download
-              className="inline-flex items-center gap-2 rounded-md border border-white/12 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-white/30 hover:text-white"
-            >
-              <FaDownload size={12} />
-              Download PDF
-            </a>
-          </div>
+      <TopBar />
+      <main className="resume">
+        <div className="button-row">
+          <a className="button" href={PROFILE.resumeUrl} download>
+            Download PDF
+          </a>
+          <a
+            className="button button-outline"
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open PDF
+          </a>
         </div>
 
-        <div className="relative">
-          <div className="mx-auto max-w-[860px] rounded-lg border border-white/10">
-            <div className="w-full p-6 text-slate-300 sm:p-8 lg:p-10">
-              <header className="border-b border-white/10 pb-4">
-                <h1 className="text-center text-[1.55rem] font-bold tracking-tight text-white">
-                  {PROFILE.name}
-                </h1>
-                <p className="mt-2 text-center font-mono text-[11.5px] leading-6 text-slate-400">
-                  {PROFILE.email} • {PROFILE.githubUrl} • {PROFILE.phone}
-                </p>
-              </header>
+        <h1>{PROFILE.name}</h1>
+        <p className="resume-contact">
+          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          <a href={`tel:${PROFILE.phoneHref}`}>{PROFILE.phone}</a>
+          <a href="https://me.fedder.dev">me.fedder.dev</a>
+          <a href={PROFILE.githubUrl}>{withoutProtocol(PROFILE.githubUrl)}</a>
+          <a href={PROFILE.linkedinUrl}>{withoutProtocol(PROFILE.linkedinUrl)}</a>
+        </p>
 
-              <div className="mt-5 space-y-5 text-[12.5px] leading-6 text-slate-200">
-                <ResumeSection title="Experience">
-                  <div className="space-y-4">
-                    {EXPERIENCES.map((experience) => (
-                      <article
-                        key={`${experience.company ?? experience.role}-${experience.period}`}
-                      >
-                        <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                          <h3 className="font-semibold text-white">
-                            {experience.role}
-                            {experience.company
-                              ? ` — ${experience.company}`
-                              : ""}
-                          </h3>
-                          <p className="shrink-0 font-mono text-[11px] text-slate-400">
-                            {experience.period}
-                          </p>
-                        </div>
-                        <ul className="mt-1 space-y-1.5 pl-5">
-                          {experience.bullets.map((item) => (
-                            <li
-                              key={item}
-                              className="list-disc marker:text-accent-400"
-                            >
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </article>
-                    ))}
-                  </div>
-                </ResumeSection>
-
-                <ResumeSection title="Education">
-                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                    <div>
-                      <h3 className="font-semibold text-white">
-                        {EDUCATION.school}
-                      </h3>
-                      <p>
-                        {EDUCATION.degree}. {EDUCATION.gwa}
-                      </p>
-                      {EDUCATION.academicNotes.map((note) => (
-                        <p key={note}>{note}</p>
-                      ))}
-                    </div>
-                    <div className="text-left font-mono text-[11px] text-slate-400 sm:text-right">
-                      <p>{EDUCATION.location}</p>
-                      <p>{EDUCATION.graduation}</p>
-                    </div>
-                  </div>
-                </ResumeSection>
-
-                <ResumeSection title="Activities">
-                  <ul className="space-y-2 pl-5">
-                    {ACTIVITIES.map((activity) => (
-                      <li
-                        key={activity.id}
-                        className="list-disc marker:text-accent-400"
-                      >
-                        <span className="font-semibold text-white">
-                          {activity.title}
-                          {activity.result.includes("Top")
-                            ? ` (${activity.result})`
-                            : ""}
-                          :
-                        </span>{" "}
-                        {activity.fullDesc}
-                      </li>
-                    ))}
-                  </ul>
-                </ResumeSection>
-
-                <ResumeSection title="Technical Skills">
-                  <div className="space-y-1.5">
-                    {SKILL_GROUPS.map((group) => (
-                      <p key={group.label}>
-                        <span className="font-semibold text-white">
-                          {group.label}:
-                        </span>{" "}
-                        {group.items.join(", ")}
-                      </p>
-                    ))}
-                  </div>
-                </ResumeSection>
+        <ResumeSection title="Experience">
+          {EXPERIENCES.map(({ role, company, period, bullets }) => (
+            <article key={company}>
+              <div className="resume-heading">
+                <h3>
+                  {role}, {company}
+                </h3>
+                <p>{period}</p>
               </div>
-            </div>
+              <ul>
+                {bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </ResumeSection>
+
+        <ResumeSection title="Projects">
+          <ul>
+            {PROJECTS.map(({ id, title, summary, builtWith, liveUrl }) => (
+              <li key={id}>
+                <strong>{title}</strong>
+                {liveUrl && (
+                  <>
+                    {" "}
+                    (<a href={liveUrl}>{withoutProtocol(liveUrl)}</a>)
+                  </>
+                )}
+                : {summary} Built with {builtWith.join(", ")}.
+              </li>
+            ))}
+            <li>
+              <strong>Games:</strong> Crown Circuit, Jarmates and Nine Stars, made for
+              Android and coming soon.
+            </li>
+          </ul>
+        </ResumeSection>
+
+        <ResumeSection title="Education">
+          <div className="resume-heading">
+            <h3>{EDUCATION.school}</h3>
+            <p>{EDUCATION.graduation}</p>
           </div>
-        </div>
-      </div>
+          <p>
+            {EDUCATION.degree}. {EDUCATION.gwa}
+          </p>
+          <ul>
+            {EDUCATION.academicNotes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </ResumeSection>
+
+        <ResumeSection title="Activities">
+          <ul>
+            {ACTIVITIES.map(({ id, title, result, fullDesc }) => (
+              <li key={id}>
+                <strong>
+                  {title}
+                  {result.includes("Top") && ` (${result})`}:
+                </strong>{" "}
+                {fullDesc}
+              </li>
+            ))}
+          </ul>
+        </ResumeSection>
+
+        <ResumeSection title="Technical Skills">
+          {SKILL_GROUPS.map(({ label, items }) => (
+            <p key={label}>
+              <strong>{label}:</strong> {items.join(", ")}
+            </p>
+          ))}
+        </ResumeSection>
       </main>
     </>
   );
