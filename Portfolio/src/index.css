@@ -2,6 +2,21 @@
 @import "tailwindcss";
 
 @theme {
+  /* Jeepney colors. "paint" is the drawing's brighter red. Text uses "red". */
+  --color-jeep-red: #b71523;
+  --color-jeep-paint: #cf1f2c;
+  --color-jeep-blue: #1746a8;
+  --color-jeep-yellow: #ffc814;
+  --color-jeep-green: #08794b;
+  --color-jeep-brown: #7a3d00;
+  --color-ink: #1b1830;
+  --color-sky-pale: #cbe9f2;
+  --color-butter: #ffe9a3;
+  --color-road: #312f40;
+
+  --font-sign: "Passion One", Impact, sans-serif;
+  --font-read: "Cabin", ui-sans-serif, system-ui, sans-serif;
+
   /* Inter carries everything; mono is seasoning — dates, tech lists,
      small meta labels, and the typing line. */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
