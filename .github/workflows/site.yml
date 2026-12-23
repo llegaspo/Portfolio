@@ -38,6 +38,7 @@ jobs:
           pnpm lint
           pnpm test
           pnpm exec playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils # pdftotext, for the resume test
           pnpm test:e2e
       # The browser tests build with placeholder keys, so the real build comes after them.
       - name: Build
