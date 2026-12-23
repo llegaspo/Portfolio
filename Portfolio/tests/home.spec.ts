@@ -9,7 +9,7 @@ for (const [width, height] of SIZES) {
     const start = page.locator("#start");
     await expect(start.getByRole("heading", { level: 1 })).toHaveText("Jed Lordy Legaspo");
     await expect(start).toContainText("iSupply Group, Old.St Labs, Bayoah PH");
-    await expect(start).toContainText("22 projects, with 11 sites live now");
+    await expect(start).toContainText("23 projects, with 12 sites live now");
     await expect(start).toContainText("This is a jeepney.");
     for (const name of ["Email me", "See my resume"])
       await expect(start.getByRole("link", { name })).toBeInViewport({ ratio: 1 });
@@ -58,9 +58,9 @@ test("best projects are in order, with working links", async ({ page }) => {
   await expect(best.nth(3).getByRole("link", { name: "See details" })).toHaveAttribute("href", "/project/jassynote");
 });
 
-test("the shorter lists hold the other 17 projects", async ({ page }) => {
+test("the shorter lists hold the other 18 projects", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#more li a[href^='/project/']")).toHaveCount(17);
+  await expect(page.locator("#more li a[href^='/project/']")).toHaveCount(18);
   await expect(page.locator("#more")).toContainText("Top 25, Central Visayas");
   await expect(page.locator("#more")).toContainText("1.36, where 1.00 is the highest");
 });

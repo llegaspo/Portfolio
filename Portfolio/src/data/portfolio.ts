@@ -7,12 +7,8 @@ export type Experience = {
   home: { name?: string; title: string; dates: string; line: string };
 };
 
-export type Activity = {
-  id: string;
-  title: string;
-  result: string;
-  fullDesc: string;
-};
+/** One line on the resume. */
+export type ResumeLine = { name: string; url?: string; text: string };
 
 export const PROFILE = {
   name: "Jed Lordy Legaspo",
@@ -35,12 +31,13 @@ export const EXPERIENCES: Experience[] = [
       line: "I built four stores and sites, improved a fifth, and looked after their hosting.",
     },
     bullets: [
-      "Built isupplydisplays.com.au on WooCommerce, with a custom theme and plugins for product options, PDF previews, videos, search and quote requests, and redesigned its cart, checkout and account pages.",
-      "Architected and developed isupplyseo.com.au and isupplyelectrical.com.au from the ground up, building reusable components, custom functionality, and integrations around business-specific requirements.",
-      "Engineered custom WordPress plugins and extensions for multi-step client onboarding, content filtering, structured data generation, and Kadence functionality, reducing reliance on paid third-party solutions.",
-      "Enhanced scratchhq.au through responsive UI improvements, CRM integration, and a custom structured-data system; developed bigliftcrane.com.au and contributed custom functionality to Shopify client projects.",
-      "Built AI-assisted development workflows using multiple models and coding agents to accelerate implementation, debugging, refactoring, and UI iteration while manually reviewing and validating production changes.",
-      "Managed deployment and production environments across client systems, including DNS, SSL, redirects, hosting configuration, integrations, and production troubleshooting.",
+      "Built four live sites: isupplydisplays.com.au, isupplyelectrical.com.au, isupplyseo.com.au and bigliftcrane.com.au. Improved a fifth, scratchhq.au.",
+      "Wrote the theme and plugins for the iSupply Displays store, including product options, PDF previews, search and quote requests. Redesigned its cart, checkout and account pages.",
+      "Built the filters, search and checkout for iSupply Electrical, a WooCommerce store with more than 15,000 products.",
+      "Wrote WordPress plugins for client onboarding, content filters and structured data, to rely less on paid ones.",
+      "Connected Scratch HQ’s lead forms to a CRM, and added custom features to clients’ Shopify stores.",
+      "Set up DNS, SSL, redirects and hosting for client sites, and fixed problems in production.",
+      "Used AI coding agents to build, debug and refactor faster, and reviewed and tested every production change myself.",
     ],
   },
   {
@@ -53,10 +50,10 @@ export const EXPERIENCES: Experience[] = [
       line: "I helped turn an AI-generated prototype into a production app.",
     },
     bullets: [
-      "Contributed to the re-engineering of Project Pulse, a multi-project issue and workflow tracking platform, migrating an AI-generated prototype toward a scalable architecture using Next.js, NestJS, Nx, TypeScript, shared libraries, and clean architecture principles.",
-      "Built backend functionality with NestJS and AWS DynamoDB, applying single-table data modeling, API integration, Zod validation, and real production data integration.",
-      "Replaced mocked functionality with backend-driven workflows while resolving authentication, login, validation, ticket detail, and application-flow issues across the platform.",
-      "Implemented public-link generation functionality and iterated on production changes through testing, pull requests, rebasing, and engineering code review.",
+      "Helped turn Project Pulse, an AI-generated issue tracker prototype, into a production app (Next.js, NestJS, Nx).",
+      "Built backend features in NestJS on a single-table DynamoDB design, with Zod validation.",
+      "Replaced fake data with working backend features, and fixed login, validation and ticket pages.",
+      "Added public links for sharing work outside the team. Shipped through tests, pull requests and code review.",
     ],
   },
   {
@@ -70,10 +67,9 @@ export const EXPERIENCES: Experience[] = [
       line: "I handled each job from the first call to launch.",
     },
     bullets: [
-      "Designed and delivered production websites and web applications for individuals and small businesses, managing projects from requirements gathering and technical planning through development, deployment, and post-launch support.",
-      "Enhanced the Get Nifty brand site by improving scroll-based video animation performance, refining blog and page interfaces, integrating content from Hygraph CMS, and improving overall interaction and visual flow.",
-      "Built responsive applications using React, TypeScript, JavaScript, and Firebase, implementing frontend, authentication, database, and backend functionality according to client requirements and project constraints.",
-      "Worked directly with clients to translate business requirements into production features, troubleshoot technical and deployment issues, and iteratively improve applications based on stakeholder feedback.",
+      "Built websites and web apps for individuals and small businesses, from the first requirements to launch and support.",
+      "Sped up the scroll-driven video on the Get Nifty brand site, and connected its pages to Hygraph CMS.",
+      "Built apps with React, TypeScript and Firebase, including login, database and backend work.",
     ],
   },
   {
@@ -86,43 +82,49 @@ export const EXPERIENCES: Experience[] = [
       line: "I fixed React bugs, built a billing table and added database models.",
     },
     bullets: [
-      "Completed development tasks through GitHub-based team workflows, implementing fixes independently and opening pull requests for review.",
-      "Resolved frontend and data display issues in React and TypeScript, including filtering bugs, stale state, and incorrect table output.",
-      "Implemented CRUD functionality and built a billing table interface for application modules to improve data management and internal usability.",
-      "Contributed to backend and data-layer updates by adding schema support for new models and assisting with PostgreSQL-backed application changes.",
-      "Extended validation logic with a custom Zod-based decimal validator for application requirements not covered by the default library.",
+      "Fixed filters and tables that showed old data in a React and TypeScript app, and built its billing table.",
+      "Added PostgreSQL models and a custom Zod validator, working through GitHub pull requests and code review.",
     ],
   },
 ];
 
-export const ACTIVITIES: Activity[] = [
+export const RESUME_PROJECTS: ResumeLine[] = [
   {
-    id: "panday",
-    title: "Philippine Startup Challenge (PSC) X — Central Visayas",
-    result: "Top 25 Finalist",
-    fullDesc:
-      "Panday reached the Top 25 finalists in Central Visayas. I helped shape the platform's design and improved user flow for users with limited technical experience.",
+    name: "JassyNote",
+    url: "https://note.fedder.dev",
+    text: "Turns lecture slides into compact notes to print, all in the browser. Exports to PDF, Word, PowerPoint and PNG. Next.js, TypeScript, PDF.js.",
   },
   {
-    id: "palengke",
-    title: "IBPAP Hackathon (Can You HackIT?)",
-    result: "Hackathon Build",
-    fullDesc:
-      "I implemented interface designs from Figma and contributed to cross-platform frontend development under hackathon time constraints.",
+    name: "Luma Convert",
+    url: "https://image.fedder.dev",
+    text: "Converts batches of images without uploading them. Next.js and WebAssembly.",
   },
   {
-    id: "eduroad",
-    title: "Notion Hackathon (UP Cebu)",
-    result: "Hackathon Build",
-    fullDesc:
-      "EduRoad was developed during the Notion Hackathon at UP Cebu. I led the team, built the Flutter app, and integrated AI-driven and API-backed functionality into a practical mobile experience for students.",
+    name: "ScamCheck",
+    text: "Android app that checks notifications and QR codes for scams. Kotlin, Python, FastAPI. In progress.",
   },
   {
-    id: "school-announcement-website",
-    title: "School Announcement Website",
-    result: "Coursework Project",
-    fullDesc:
-      "I contributed to the frontend and part of the backend for a university announcement platform designed to make updates easier to publish and easier for students to find.",
+    name: "Games",
+    text: "Nine Stars (Godot) has a demo at numbermerge.fedder.dev. Jarmates (Flutter) is in closed testing on Google Play. Crown Circuit (Flutter) is coming soon.",
+  },
+  {
+    name: "Hosting",
+    text: "More than ten of my own sites and APIs on one Linux server, with Docker, Caddy and GitHub Actions.",
+  },
+];
+
+export const ACTIVITIES: ResumeLine[] = [
+  {
+    name: "Philippine Startup Challenge X, Top 25 in Central Visayas",
+    text: "Helped design Panday, a platform for informal workers.",
+  },
+  {
+    name: "Notion Hackathon, UP Cebu",
+    text: "Led the team behind EduRoad and built its Flutter app.",
+  },
+  {
+    name: "IBPAP Hackathon",
+    text: "Built React Native screens for PALengke, a marketplace app for small vendors.",
   },
 ];
 
@@ -131,12 +133,9 @@ export const EDUCATION = {
   degree: "Bachelor of Science, Computer Science",
   location: "Lahug, Cebu City, Philippines",
   graduation: "Expected June 2027",
-  gwa: "GWA: 1.36 (1.00 highest)",
-  academicNotes: [
-    "University Scholar (2023–2024, 2nd sem; 2024–2025, 1st & 2nd sem)",
-    "College Scholar (2023–2024, 1st sem)",
-    "DOST-SEI Scholar",
-  ],
+  gwa: "GWA 1.36 (1.00 is the highest)",
+  awards:
+    "DOST-SEI Scholar. University Scholar for three semesters and College Scholar for one.",
   home: [
     { label: "Degree", value: "BS Computer Science, expected June 2027" },
     { label: "GWA", value: "1.36, where 1.00 is the highest" },
@@ -148,43 +147,26 @@ export const EDUCATION = {
 export const SKILL_GROUPS: { label: string; items: string[] }[] = [
   {
     label: "Languages",
-    items: ["TypeScript", "JavaScript", "PHP", "HTML", "CSS", "Liquid"],
+    items: ["TypeScript", "JavaScript", "PHP", "Python", "Dart", "Kotlin", "HTML", "CSS", "Liquid"],
   },
+  { label: "Front end", items: ["React", "Next.js", "Astro", "Tailwind CSS"] },
   {
-    label: "Frontend & Mobile",
-    items: ["React", "Next.js", "Astro", "React Native", "Tailwind CSS"],
+    label: "Back end",
+    items: ["NestJS", "FastAPI", "PostgreSQL", "DynamoDB", "Firebase", "tRPC", "Zod", "REST APIs"],
   },
+  { label: "Apps and games", items: ["Flutter", "React Native", "Expo", "Jetpack Compose", "Godot"] },
+  { label: "Stores and CMS", items: ["WordPress", "WooCommerce", "Shopify", "Hygraph"] },
   {
-    label: "Backend & Data",
-    items: [
-      "NestJS",
-      "Firebase",
-      "PostgreSQL",
-      "DynamoDB",
-      "Zod",
-      "tRPC",
-      "REST APIs",
-    ],
-  },
-  { label: "Games & Phone Apps", items: ["Flutter", "Expo", "Godot"] },
-  {
-    label: "Platforms & Tools",
-    items: [
-      "WordPress",
-      "WooCommerce",
-      "Shopify",
-      "AWS",
-      "Nx",
-      "Git/GitHub",
-      "Hygraph",
-    ],
+    label: "Tools",
+    items: ["Git", "GitHub Actions", "Docker", "Caddy", "Linux", "AWS", "Nx", "Playwright"],
   },
 ];
 
 /** The shorter version for the home page. */
 export const HOME_SKILLS: { label: string; items: string[] }[] = [
   { label: "Front end", items: ["React", "Next.js", "Astro", "TypeScript"] },
-  { label: "Back end", items: ["NestJS", "PostgreSQL", "DynamoDB", "PHP"] },
-  { label: "Stores", items: ["WooCommerce", "WordPress"] },
-  { label: "Apps and games", items: ["Flutter", "Expo", "Godot"] },
+  { label: "Back end", items: ["NestJS", "PostgreSQL", "DynamoDB", "PHP", "Python"] },
+  { label: "Stores", items: ["WooCommerce", "WordPress", "Shopify"] },
+  { label: "Apps and games", items: ["Flutter", "Expo", "Kotlin", "Godot"] },
+  { label: "Hosting", items: ["Linux", "Docker", "GitHub Actions"] },
 ];

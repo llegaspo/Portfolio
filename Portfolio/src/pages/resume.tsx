@@ -5,14 +5,11 @@ import {
   EDUCATION,
   EXPERIENCES,
   PROFILE,
+  RESUME_PROJECTS,
   SKILL_GROUPS,
+  type ResumeLine,
 } from "../data/portfolio";
-import { getProject, type Project } from "../data/projects";
 import { usePageTitle } from "../lib/usePageTitle";
-
-const PROJECTS = ["jassynote", "luma-convert"]
-  .map(getProject)
-  .filter((project): project is Project => project !== undefined);
 
 const withoutProtocol = (url: string) => url.replace(/^https?:\/\//, "");
 
@@ -22,6 +19,25 @@ function ResumeSection({ title, children }: { title: string; children: ReactNode
       <h2>{title}</h2>
       {children}
     </section>
+  );
+}
+
+function Lines({ list }: { list: ResumeLine[] }) {
+  return (
+    <ul>
+      {list.map(({ name, url, text }) => (
+        <li key={name}>
+          <strong>{name}</strong>
+          {url && (
+            <>
+              {" "}
+              (<a href={url}>{withoutProtocol(url)}</a>)
+            </>
+          )}
+          : {text}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -49,6 +65,7 @@ export default function Resume() {
 
         <h1>{PROFILE.name}</h1>
         <p className="resume-contact">
+          <span>Cebu City, Philippines</span>
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
           <a href={`tel:${PROFILE.phoneHref}`}>{PROFILE.phone}</a>
           <a href="https://me.fedder.dev">me.fedder.dev</a>
@@ -75,24 +92,15 @@ export default function Resume() {
         </ResumeSection>
 
         <ResumeSection title="Projects">
-          <ul>
-            {PROJECTS.map(({ id, title, summary, builtWith, liveUrl }) => (
-              <li key={id}>
-                <strong>{title}</strong>
-                {liveUrl && (
-                  <>
-                    {" "}
-                    (<a href={liveUrl}>{withoutProtocol(liveUrl)}</a>)
-                  </>
-                )}
-                : {summary} Built with {builtWith.join(", ")}.
-              </li>
-            ))}
-            <li>
-              <strong>Games:</strong> Crown Circuit, Jarmates and Nine Stars, made for
-              Android and coming soon.
-            </li>
-          </ul>
+          <Lines list={RESUME_PROJECTS} />
+        </ResumeSection>
+
+        <ResumeSection title="Skills">
+          {SKILL_GROUPS.map(({ label, items }) => (
+            <p key={label}>
+              <strong>{label}:</strong> {items.join(", ")}
+            </p>
+          ))}
         </ResumeSection>
 
         <ResumeSection title="Education">
@@ -103,33 +111,11 @@ export default function Resume() {
           <p>
             {EDUCATION.degree}. {EDUCATION.gwa}
           </p>
-          <ul>
-            {EDUCATION.academicNotes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
+          <p>{EDUCATION.awards}</p>
         </ResumeSection>
 
-        <ResumeSection title="Activities">
-          <ul>
-            {ACTIVITIES.map(({ id, title, result, fullDesc }) => (
-              <li key={id}>
-                <strong>
-                  {title}
-                  {result.includes("Top") && ` (${result})`}:
-                </strong>{" "}
-                {fullDesc}
-              </li>
-            ))}
-          </ul>
-        </ResumeSection>
-
-        <ResumeSection title="Technical Skills">
-          {SKILL_GROUPS.map(({ label, items }) => (
-            <p key={label}>
-              <strong>{label}:</strong> {items.join(", ")}
-            </p>
-          ))}
+        <ResumeSection title="Competitions">
+          <Lines list={ACTIVITIES} />
         </ResumeSection>
       </main>
     </>

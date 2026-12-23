@@ -447,6 +447,27 @@ export const PROJECTS: Project[] = [
     status: "In progress",
   },
   {
+    id: "scamcheck",
+    title: "ScamCheck",
+    group: "apps",
+    line: "Android scam checker",
+    summary:
+      "An Android app that checks notifications and QR codes for scams. I’m still building it.",
+    role: "Design and development",
+    madeFor: "Android users",
+    background:
+      "A scam message can look like it came from a bank or a delivery company. ScamCheck reads it on the phone, gives it a risk level and lists the reasons.",
+    did: [
+      "Wrote the rules that score messages and links on the phone.",
+      "Added warnings, a scan history and a QR code scanner.",
+      "Let people mark the senders and websites they trust.",
+      "Built the server that takes a closer look at links.",
+    ],
+    builtWith: ["Kotlin", "Jetpack Compose", "Room", "Python", "FastAPI"],
+    passenger: 4,
+    status: "In progress",
+  },
+  {
     id: "crown-circuit",
     title: "Crown Circuit",
     group: "games",
@@ -483,7 +504,7 @@ export const PROJECTS: Project[] = [
     role: "Design and development",
     madeFor: "Android players",
     background:
-      "You pour colored goo between jars until each jar holds one color. It plays offline and has no ads.",
+      "You pour colored goo between jars until each jar holds one color. It plays offline and has no ads. It’s in closed testing on Google Play.",
     did: [
       "Made 100 levels in ten worlds, and a program that checks every level can be finished.",
       "Added a daily puzzle and a secret puzzle in each world.",
@@ -506,7 +527,7 @@ export const PROJECTS: Project[] = [
     group: "games",
     line: "Number merging puzzle",
     summary:
-      "A number merging puzzle with a level map and an endless mode.",
+      "A number merging puzzle with a level map and an endless mode. You can try it in your browser.",
     role: "Design and development",
     madeFor: "Android players",
     background:
@@ -515,8 +536,9 @@ export const PROJECTS: Project[] = [
       "Built the game and its tutorial.",
       "Made a level map with six landscapes, and an endless mode.",
       "Added daily gifts, and coins you earn by playing.",
+      "Built its website, with a demo that runs on the page.",
     ],
-    builtWith: ["Godot"],
+    builtWith: ["Godot", "Astro"],
     image: {
       src: "/work/nine-stars-1024.webp",
       srcSet: "/work/nine-stars-512.webp 512w, /work/nine-stars-1024.webp 1024w",
@@ -524,7 +546,7 @@ export const PROJECTS: Project[] = [
       height: 500,
     },
     passenger: 2,
-    status: "Coming soon",
+    liveUrl: "https://numbermerge.fedder.dev",
   },
   {
     id: "panday",
