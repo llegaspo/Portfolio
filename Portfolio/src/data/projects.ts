@@ -44,6 +44,12 @@ export const PROJECTS: Project[] = [
       "Redesigned cart, checkout and account pages",
     ],
     builtWith: ["WooCommerce", "PHP", "JavaScript"],
+    image: {
+      src: "/work/isupply-displays-1600.webp",
+      srcSet: "/work/isupply-displays-800.webp 800w, /work/isupply-displays-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 3,
     liveUrl: "https://isupplydisplays.com.au",
   },
@@ -64,6 +70,12 @@ export const PROJECTS: Project[] = [
     builtWith: ["WordPress", "WooCommerce", "PHP", "JavaScript", "Product Search"],
     hardest:
       "Catalogs of this size punish naive implementations. Category counts, faceted filtering, and search all have to stay responsive while the product tree runs thousands of items deep, so the work centered on query behavior and a navigation structure that stays usable at that scale.",
+    image: {
+      src: "/work/isupply-electrical-1600.webp",
+      srcSet: "/work/isupply-electrical-800.webp 800w, /work/isupply-electrical-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 0,
     liveUrl: "https://www.isupplyelectrical.com.au",
   },
@@ -84,6 +96,12 @@ export const PROJECTS: Project[] = [
     builtWith: ["WordPress", "PHP", "JavaScript", "Hosting & DNS"],
     hardest:
       "Industrial service businesses have very concrete enquiry paths. The work was keeping the site simple and fast while making it obvious how to get a quote.",
+    image: {
+      src: "/work/biglift-crane-1600.webp",
+      srcSet: "/work/biglift-crane-800.webp 800w, /work/biglift-crane-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 3,
     liveUrl: "https://www.bigliftcrane.com.au",
   },
@@ -104,6 +122,12 @@ export const PROJECTS: Project[] = [
     builtWith: ["WordPress", "Custom PHP", "JavaScript", "CSS", "Structured Data"],
     hardest:
       "The site had to sell services clearly without feeling like every other agency template. I focused on responsive structure, direct calls to action, and custom implementation that supported both search visibility and conversion.",
+    image: {
+      src: "/work/isupply-seo-1600.webp",
+      srcSet: "/work/isupply-seo-800.webp 800w, /work/isupply-seo-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 1,
     liveUrl: "https://isupplyseo.com.au",
   },
@@ -124,6 +148,12 @@ export const PROJECTS: Project[] = [
     builtWith: ["WordPress", "PHP", "JavaScript", "Technical SEO", "Responsive CSS"],
     hardest:
       "The site needed practical improvements supporting SEO and lead capture without adding plugin bloat. Targeted custom work beat layering on another paid tool.",
+    image: {
+      src: "/work/scratch-hq-1600.webp",
+      srcSet: "/work/scratch-hq-800.webp 800w, /work/scratch-hq-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 2,
     liveUrl: "https://scratchhq.au",
   },
@@ -189,6 +219,7 @@ export const PROJECTS: Project[] = [
     builtWith: ["React", "Hygraph", "Animation", "JavaScript", "Content UI"],
     hardest:
       "Keeping a motion-heavy experience polished without making it noisy or hard to follow. The work centered on animation performance, timing, and smoother transitions.",
+    image: { src: "/getNifty.webp", width: 2940, height: 1912 },
     passenger: 2,
     status: "No longer online",
   },
@@ -218,6 +249,12 @@ export const PROJECTS: Project[] = [
     ],
     hardest:
       "A PDF describes final page geometry, while Word and PowerPoint expect editable document objects. I built a point-based layout engine and an export pipeline that preserves text and supported images as editable elements where possible, then falls back to localized rendered layers for vectors, masks, clipping, and other geometry Office formats cannot safely reproduce.",
+    image: {
+      src: "/work/jassynote-1600.webp",
+      srcSet: "/work/jassynote-800.webp 800w, /work/jassynote-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 2,
     liveUrl: "https://note.fedder.dev",
   },
@@ -247,6 +284,12 @@ export const PROJECTS: Project[] = [
     ],
     hardest:
       "Image work is both CPU-heavy and format-dependent, but the interface still has to remain responsive. I moved processing into a bounded worker pool, handled unsupported codecs per item instead of failing the batch, and kept local files inside the browser. The remote workflow required a different safety model: encrypted credentials, SSH host-key verification, path confinement, hard resource limits, backups, and conservative reference rewriting.",
+    image: {
+      src: "/work/luma-convert-1600.webp",
+      srcSet: "/work/luma-convert-800.webp 800w, /work/luma-convert-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 1,
     liveUrl: "https://image.fedder.dev",
   },
@@ -264,6 +307,12 @@ export const PROJECTS: Project[] = [
       "A study planner",
     ],
     builtWith: ["Astro", "Preact"],
+    image: {
+      src: "/work/fedder-1600.webp",
+      srcSet: "/work/fedder-800.webp 800w, /work/fedder-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 0,
     liveUrl: "https://fedder.dev",
   },
@@ -279,6 +328,12 @@ export const PROJECTS: Project[] = [
       "An inspector that reopens each file to show what carried over",
     ],
     builtWith: ["Astro", "TypeScript"],
+    image: {
+      src: "/work/docshift-1600.webp",
+      srcSet: "/work/docshift-800.webp 800w, /work/docshift-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 1,
     liveUrl: "https://doc.fedder.dev",
   },
@@ -307,6 +362,12 @@ export const PROJECTS: Project[] = [
     ],
     hardest:
       "Sengptr depends on a rendered web interface rather than a stable API, so the documentation has to explain the tool's limits as clearly as its capabilities. I structured the site around task-focused guides, kept commands aligned with the implementation, and made authentication, account limits, browser challenges, and selector fragility explicit instead of hiding those tradeoffs.",
+    image: {
+      src: "/work/sengptr-1600.webp",
+      srcSet: "/work/sengptr-800.webp 800w, /work/sengptr-1600.webp 1600w",
+      width: 1600,
+      height: 900,
+    },
     passenger: 4,
     liveUrl: "https://sengptr.fedder.dev",
   },
@@ -343,6 +404,12 @@ export const PROJECTS: Project[] = [
       "A top-down racer with six regions, 18 circuits, 12 cars and 54 career events.",
     built: ["The game", "The server for its accounts, cloud saves and purchases"],
     builtWith: ["Flutter", "TypeScript"],
+    image: {
+      src: "/work/crown-circuit-1024.webp",
+      srcSet: "/work/crown-circuit-512.webp 512w, /work/crown-circuit-1024.webp 1024w",
+      width: 1024,
+      height: 500,
+    },
     passenger: 4,
     status: "Coming soon",
   },
@@ -359,6 +426,12 @@ export const PROJECTS: Project[] = [
       "A house for the goos",
     ],
     builtWith: ["Flutter"],
+    image: {
+      src: "/work/jarmates-1024.webp",
+      srcSet: "/work/jarmates-512.webp 512w, /work/jarmates-1024.webp 1024w",
+      width: 1024,
+      height: 500,
+    },
     passenger: 0,
     status: "Coming soon",
   },
@@ -371,6 +444,12 @@ export const PROJECTS: Project[] = [
       "A number merging puzzle with a level map and an endless mode.",
     built: ["The game", "Its tutorial", "Its daily gifts"],
     builtWith: ["Godot"],
+    image: {
+      src: "/work/nine-stars-1024.webp",
+      srcSet: "/work/nine-stars-512.webp 512w, /work/nine-stars-1024.webp 1024w",
+      width: 1024,
+      height: 500,
+    },
     passenger: 2,
     status: "Coming soon",
   },
@@ -391,6 +470,7 @@ export const PROJECTS: Project[] = [
     builtWith: ["React", "Product Design", "Marketplace UX", "Web App"],
     hardest:
       "The users this platform serves are not comfortable with complex software. Making the flow obvious enough for them, while still credible to a startup competition audience, was the whole design problem.",
+    image: { src: "/panday.webp", width: 1364, height: 746 },
     passenger: 1,
     status: "Top 25, Central Visayas",
   },
@@ -411,6 +491,7 @@ export const PROJECTS: Project[] = [
     builtWith: ["Flutter", "Dart", "Android Studio", "REST APIs", "AI Features"],
     hardest:
       "Combining AI and API-driven functionality inside a hackathon build without losing usability. The focus was keeping the app practical and responsive under time pressure.",
+    image: { src: "/eduroad.webp", width: 1376, height: 768 },
     passenger: 0,
     status: "Team lead",
   },
@@ -431,6 +512,7 @@ export const PROJECTS: Project[] = [
     builtWith: ["React Native", "TypeScript", "Figma", "Mobile UI", "Rapid Prototyping"],
     hardest:
       "The product needed to feel complete under tight hackathon constraints. The work focused on translating design quickly while keeping screens coherent and usable.",
+    image: { src: "/PALengke.webp", width: 1376, height: 768 },
     passenger: 3,
     status: "Hackathon",
   },
@@ -451,6 +533,7 @@ export const PROJECTS: Project[] = [
     builtWith: ["Next.js", "React", "TypeScript", "Web Forms", "Content Management"],
     hardest:
       "Balancing a clean user-facing presentation against coursework constraints and backend integration needs.",
+    image: { src: "/announcementWebsite.webp", width: 1350, height: 748 },
     passenger: 4,
     status: "Coursework",
   },

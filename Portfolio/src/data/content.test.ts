@@ -1,3 +1,4 @@
+import { existsSync, statSync } from "node:fs";
 import { expect, test } from "vitest";
 import { EXPERIENCES, HOME_SKILLS, SKILL_GROUPS } from "./portfolio";
 import * as projects from "./projects";
@@ -64,4 +65,19 @@ test("home skills are part of the full list", () => {
   const all = SKILL_GROUPS.flatMap((group) => group.items);
   for (const skill of HOME_SKILLS.flatMap((group) => group.items))
     expect(all).toContain(skill);
+});
+
+test("pictures exist and are small enough", () => {
+  const without = projects.PROJECTS.filter((project) => !project.image);
+  expect(without.map((project) => project.id).sort()).toEqual([
+    "bayoah", "daycarry", "faretrail", "project-pulse",
+  ]);
+  for (const { image } of projects.PROJECTS) {
+    if (!image) continue;
+    const sizes = (image.srcSet ?? "").split(",").map((part) => part.trim().split(" ")[0]);
+    for (const file of [image.src, ...sizes].filter(Boolean)) {
+      expect(existsSync(`public${file}`), file).toBe(true);
+      expect(statSync(`public${file}`).size, file).toBeLessThan(260_000);
+    }
+  }
 });
