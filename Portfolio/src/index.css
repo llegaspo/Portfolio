@@ -591,8 +591,8 @@
     font: 400 28px/1 var(--font-sign);
   }
 
-  .topbar-home svg {
-    width: 84px;
+  .topbar-home .logo {
+    width: 50px;
   }
 
   .topbar nav {

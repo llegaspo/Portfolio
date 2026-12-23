@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { Jeepney } from "../jeepney/jeepney";
+import Logo from "../jeepney/logo";
 
 const PAGES = [
   { to: "/resume", label: "Resume" },
@@ -13,7 +13,7 @@ export default function TopBar() {
     <header className="topbar">
       <div className="wrap">
         <Link to="/" className="topbar-home">
-          <Jeepney />
+          <Logo />
           Jed Lordy Legaspo
         </Link>
         <nav aria-label="Pages">

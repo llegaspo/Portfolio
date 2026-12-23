@@ -14,6 +14,15 @@ test("every project has a page", async ({ page }) => {
   }
 });
 
+test("the top bar shows the logo beside the name", async ({ page }) => {
+  await page.goto("/project/jassynote");
+  const home = page.getByRole("banner").getByRole("link", { name: "Jed Lordy Legaspo", exact: true });
+  await expect(home).toHaveAttribute("href", "/");
+  const logo = (await home.locator("svg.logo").boundingBox())!;
+  expect(logo.height).toBeGreaterThanOrEqual(44);
+  expect(logo.width).toBeLessThan(60);
+});
+
 test("the next project link leads to the next page's top", async ({ page }) => {
   await page.goto("/project/jassynote");
   await page.getByRole("link", { name: "Luma Convert" }).click();
