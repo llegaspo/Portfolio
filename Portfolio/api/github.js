@@ -1,15 +1,16 @@
-export default async function handler(req, res) {
-  const token = process.env.GITHUB_TOKEN;
+// Always the same account, so nothing a visitor sends can change the query.
+const LOGIN = "llegaspo";
 
-  const { username = "llegaspo" } = req.query;
+export default async function handler(_req, res) {
+  const token = process.env.GITHUB_TOKEN;
 
   if (!token) {
     return res.status(500).json({ error: "Missing GITHUB_TOKEN in Vercel settings" });
   }
 
   const query = `
-    query {
-      user(login: "${username}") {
+    query ($login: String!) {
+      user(login: $login) {
         name
         login
         avatarUrl
@@ -73,7 +74,7 @@ export default async function handler(req, res) {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ query }),
+      body: JSON.stringify({ query, variables: { login: LOGIN } }),
     });
 
     const data = await ghResponse.json();

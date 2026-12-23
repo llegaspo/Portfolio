@@ -730,6 +730,77 @@
 }
 
 @layer components {
+  /* GitHub */
+  .github section {
+    margin-top: 48px;
+  }
+
+  .github h2 small {
+    color: #57536b;
+    font-size: 0.6em;
+  }
+
+  .github-profile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    align-items: center;
+  }
+
+  .contributions {
+    display: flex;
+    gap: 3px;
+    margin-top: 14px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+  }
+
+  .contributions > div {
+    display: grid;
+    gap: 3px;
+    align-content: start;
+  }
+
+  .contributions > div > div {
+    width: 13px;
+    height: 13px;
+  }
+
+  .repos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 0 28px;
+  }
+
+  .repos article {
+    padding: 15px 0 14px;
+    border-top: 2px solid #dcdae4;
+  }
+
+  .repos h3 {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  .github .repos h3 a {
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .github .repos h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .repos-details {
+    color: #57536b;
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+@layer components {
   /* Résumé */
   .resume {
     max-width: 884px;
