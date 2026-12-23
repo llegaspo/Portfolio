@@ -5,14 +5,11 @@ import {
   EDUCATION,
   EXPERIENCES,
   PROFILE,
+  RESUME_PROJECTS,
   SKILL_GROUPS,
+  type ResumeLine,
 } from "../data/portfolio";
-import { getProject, type Project } from "../data/projects";
 import { usePageTitle } from "../lib/usePageTitle";
-
-const PROJECTS = ["jassynote", "luma-convert"]
-  .map(getProject)
-  .filter((project): project is Project => project !== undefined);
 
 const withoutProtocol = (url: string) => url.replace(/^https?:\/\//, "");
 
@@ -22,6 +19,36 @@ function ResumeSection({ title, children }: { title: string; children: ReactNode
       <h2>{title}</h2>
       {children}
     </section>
+  );
+}
+
+/** Shows `**words**` in bold. */
+function Bold({ text }: { text: string }) {
+  return text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
+
+function Lines({ list }: { list: ResumeLine[] }) {
+  return (
+    <ul>
+      {list.map(({ name, note, url, text }) => (
+        <li key={name}>
+          <strong>{name}</strong>
+          {note && (
+            <>
+              {" "}
+              (<em>{note}</em>)
+            </>
+          )}
+          {url && (
+            <>
+              {" "}
+              (<a href={url}>{withoutProtocol(url)}</a>)
+            </>
+          )}
+          : <Bold text={text} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -53,7 +80,9 @@ export default function Resume() {
           <a href={`tel:${PROFILE.phoneHref}`}>{PROFILE.phone}</a>
           <a href="https://me.fedder.dev">me.fedder.dev</a>
           <a href={PROFILE.githubUrl}>{withoutProtocol(PROFILE.githubUrl)}</a>
-          <a href={PROFILE.linkedinUrl}>{withoutProtocol(PROFILE.linkedinUrl)}</a>
+          <a className="screen-only" href={PROFILE.linkedinUrl}>
+            {withoutProtocol(PROFILE.linkedinUrl)}
+          </a>
         </p>
 
         <ResumeSection title="Experience">
@@ -61,13 +90,15 @@ export default function Resume() {
             <article key={company}>
               <div className="resume-heading">
                 <h3>
-                  {role}, {company}
+                  {role} <span>— {company}</span>
                 </h3>
                 <p>{period}</p>
               </div>
               <ul>
                 {bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
+                  <li key={bullet}>
+                    <Bold text={bullet} />
+                  </li>
                 ))}
               </ul>
             </article>
@@ -75,53 +106,24 @@ export default function Resume() {
         </ResumeSection>
 
         <ResumeSection title="Projects">
-          <ul>
-            {PROJECTS.map(({ id, title, summary, builtWith, liveUrl }) => (
-              <li key={id}>
-                <strong>{title}</strong>
-                {liveUrl && (
-                  <>
-                    {" "}
-                    (<a href={liveUrl}>{withoutProtocol(liveUrl)}</a>)
-                  </>
-                )}
-                : {summary} Built with {builtWith.join(", ")}.
-              </li>
-            ))}
-            <li>
-              <strong>Games:</strong> Crown Circuit, Jarmates and Nine Stars, made for
-              Android and coming soon.
-            </li>
-          </ul>
+          <Lines list={RESUME_PROJECTS} />
         </ResumeSection>
 
         <ResumeSection title="Education">
           <div className="resume-heading">
             <h3>{EDUCATION.school}</h3>
-            <p>{EDUCATION.graduation}</p>
+            <p>{EDUCATION.location}</p>
           </div>
           <p>
-            {EDUCATION.degree}. {EDUCATION.gwa}
+            {EDUCATION.degree}, {EDUCATION.graduation}. {EDUCATION.gwa}
           </p>
-          <ul>
-            {EDUCATION.academicNotes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
+          {EDUCATION.awards.map((award) => (
+            <p key={award}>{award}</p>
+          ))}
         </ResumeSection>
 
         <ResumeSection title="Activities">
-          <ul>
-            {ACTIVITIES.map(({ id, title, result, fullDesc }) => (
-              <li key={id}>
-                <strong>
-                  {title}
-                  {result.includes("Top") && ` (${result})`}:
-                </strong>{" "}
-                {fullDesc}
-              </li>
-            ))}
-          </ul>
+          <Lines list={ACTIVITIES} />
         </ResumeSection>
 
         <ResumeSection title="Technical Skills">

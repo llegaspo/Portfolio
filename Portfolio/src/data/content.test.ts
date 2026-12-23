@@ -1,6 +1,6 @@
 import { existsSync, statSync } from "node:fs";
 import { expect, test } from "vitest";
-import { EXPERIENCES, HOME_SKILLS, SKILL_GROUPS } from "./portfolio";
+import { ACTIVITIES, EXPERIENCES, HOME_SKILLS, RESUME_PROJECTS, SKILL_GROUPS } from "./portfolio";
 import * as projects from "./projects";
 
 const titles = (list: projects.Project[]) => list.map((project) => project.title);
@@ -20,7 +20,7 @@ test("the other lists match the spec", () => {
     "iSupply SEO", "Scratch HQ", "Project Pulse", "Bayoah PH", "Get Nifty",
   ]);
   expect(titles(projects.otherProjects("apps"))).toEqual([
-    "Fedder", "Docshift", "Sengptr", "FareTrail", "Daycarry",
+    "Fedder", "Docshift", "Sengptr", "FareTrail", "Daycarry", "ScamCheck",
   ]);
   expect(titles(projects.otherProjects("games"))).toEqual([
     "Crown Circuit", "Jarmates", "Nine Stars",
@@ -31,7 +31,7 @@ test("the other lists match the spec", () => {
 });
 
 test("counts come from the data", () => {
-  expect([projects.PROJECT_COUNT, projects.LIVE_COUNT]).toEqual([22, 11]);
+  expect([projects.PROJECT_COUNT, projects.LIVE_COUNT]).toEqual([23, 12]);
 });
 
 test("every project has a link or a status", () => {
@@ -69,6 +69,22 @@ test("project text has no common signs of AI writing", () => {
     for (const text of [line, summary, background, ...did, hardest])
       for (const sign of AI_SIGNS) expect(text, project.id).not.toMatch(sign);
   }
+});
+
+test("resume text is short and has no common signs of AI writing", () => {
+  const bullets = EXPERIENCES.flatMap((job) => job.bullets);
+  const lines = [...bullets, ...[...RESUME_PROJECTS, ...ACTIVITIES].map(({ name, text }) => `${name}: ${text}`)];
+  for (const line of lines) {
+    expect(line.length, line).toBeLessThanOrEqual(210);
+    for (const sign of AI_SIGNS) expect(line).not.toMatch(sign);
+  }
+  for (const { company, bullets } of EXPERIENCES) expect(bullets.length, company).toBeLessThanOrEqual(7);
+});
+
+test("Jed built Scratch HQ, and every page says so", () => {
+  const scratch = projects.getProject("scratch-hq")!;
+  expect(scratch.summary).toMatch(/I built/);
+  expect(JSON.stringify([scratch, EXPERIENCES])).not.toMatch(/improved/i);
 });
 
 test("the next project goes through every page once", () => {
@@ -111,7 +127,7 @@ test("home skills are part of the full list", () => {
 test("pictures exist and are small enough", () => {
   const without = projects.PROJECTS.filter((project) => !project.image);
   expect(without.map((project) => project.id).sort()).toEqual([
-    "bayoah", "daycarry", "faretrail", "project-pulse",
+    "bayoah", "daycarry", "faretrail", "project-pulse", "scamcheck",
   ]);
   for (const { image } of projects.PROJECTS) {
     if (!image) continue;

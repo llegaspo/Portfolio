@@ -17,6 +17,9 @@ importers:
       '@fontsource/cabin':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/carlito':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/passion-one':
         specifier: 5.3.1
         version: 5.3.1
@@ -366,6 +369,9 @@ packages:
 
   '@fontsource/cabin@5.3.1':
     resolution: {integrity: sha512-ujCgWKiY+ZENH4nuauyHxDghcBWLMkyl0Ek8mjWikrhSaQvX8TAA3WdhzP0bSOt477H1bNAkXSFKXu47/H4PvQ==}
+
+  '@fontsource/carlito@5.3.1':
+    resolution: {integrity: sha512-mKfNBvuexGg2pQ67sQQf5TdlIk3K9+MoVh/p/6Rnp8h28tl/C/0FO8nDbfTEWRPnXy3wWXYZ2RTTgmZ4L/I4mQ==}
 
   '@fontsource/passion-one@5.3.1':
     resolution: {integrity: sha512-uhDRCtnmZLMNIVzSuI4amJJUCnSYTjBXtoH/jUphyCzavA1zKeYP+/DskKq6YWUn6amikqc6MHXBicyIaS82rw==}
@@ -1927,6 +1933,8 @@ snapshots:
   '@fontsource/bungee@5.3.1': {}
 
   '@fontsource/cabin@5.3.1': {}
+
+  '@fontsource/carlito@5.3.1': {}
 
   '@fontsource/passion-one@5.3.1': {}
 
