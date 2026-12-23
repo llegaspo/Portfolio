@@ -1,10 +1,13 @@
 import ContactSection from "../components/contact/contactSection";
-import PageHeader from "../components/layout/pageHeader";
+import TopBar from "../components/layout/topBar";
+import { usePageTitle } from "../lib/usePageTitle";
 
 export default function Contact() {
+  usePageTitle("Contact");
+
   return (
     <>
-      <PageHeader />
+      <TopBar />
       <main>
         <ContactSection heading="h1" />
       </main>
