@@ -31,14 +31,55 @@ test("the other lists match the spec", () => {
 });
 
 test("counts come from the data", () => {
-  expect([projects.PROJECT_COUNT, projects.LIVE_COUNT]).toEqual([22, 10]);
+  expect([projects.PROJECT_COUNT, projects.LIVE_COUNT]).toEqual([22, 11]);
 });
 
-test("every project has a link or a status, and what was built", () => {
-  for (const project of projects.PROJECTS) {
+test("every project has a link or a status", () => {
+  for (const project of projects.PROJECTS)
     expect(Boolean(project.liveUrl || project.status), project.id).toBe(true);
-    expect(project.built.length, project.id).toBeGreaterThan(0);
+});
+
+test("every case study is complete and short enough to skim", () => {
+  for (const { id, role, madeFor, background, did, builtWith, hardest } of projects.PROJECTS) {
+    for (const text of [role, madeFor, background]) expect(text, id).toBeTruthy();
+    expect(background.length, id).toBeLessThanOrEqual(240);
+    expect(did.length, id).toBeGreaterThanOrEqual(2);
+    expect(did.length, id).toBeLessThanOrEqual(4);
+    for (const item of did) expect(item.length, item).toBeLessThanOrEqual(120);
+    expect(builtWith.length, id).toBeGreaterThan(0);
+    expect(hardest?.length ?? 0, id).toBeLessThanOrEqual(300);
   }
+});
+
+// From Wikipedia's "Signs of AI writing", plus filler common in portfolios.
+const AI_SIGNS = [
+  /—/,
+  /\b(additionally|pivotal|robust|showcas\w*|tapestry|testament|underscor\w*|valuable|vibrant)\b/i,
+  /\b(crucial|vital|seamless\w*|leverag\w*|streamlin\w*|enhanc\w*|elevat\w*|empower\w*|delv\w*)\b/i,
+  /\b(comprehensive|cutting-edge|innovative|intuitive|meticulous\w*|landscape of|passionate)\b/i,
+  /\b(serves as|stands as|boasts|architected|end to end|from the ground up|privacy-first)\b/i,
+  /, (ensuring|highlighting|emphasizing|reflecting|fostering|enabling|allowing|making it)\b/i,
+  /\bnot (just|only|merely)\b/i,
+  /\brather than\b/i,
+];
+
+test("project text has no common signs of AI writing", () => {
+  for (const project of projects.PROJECTS) {
+    const { line, summary, background, did, hardest = "" } = project;
+    for (const text of [line, summary, background, ...did, hardest])
+      for (const sign of AI_SIGNS) expect(text, project.id).not.toMatch(sign);
+  }
+});
+
+test("the next project goes through every page once", () => {
+  const seen = new Set<string>();
+  let id = "isupply-displays";
+  while (!seen.has(id)) {
+    seen.add(id);
+    id = projects.nextProject(id).id;
+  }
+  expect(seen.size).toBe(projects.PROJECT_COUNT);
+  expect(id).toBe("isupply-displays");
 });
 
 test("jobs match the facts Jed confirmed", () => {

@@ -144,7 +144,7 @@ export const EDUCATION = {
   ],
 };
 
-/** The full list, used on the résumé. */
+/** The full list, used on the resume. */
 export const SKILL_GROUPS: { label: string; items: string[] }[] = [
   {
     label: "Languages",

@@ -677,35 +677,54 @@
     width: clamp(140px, 22vw, 260px);
   }
 
-  .project-facts {
+  .project-key {
     display: grid;
-    gap: 36px 60px;
+    gap: 14px 40px;
+    margin-top: 34px;
 
     @media (width > 900px) {
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 1fr 1fr 2fr;
     }
   }
 
-  .project-description {
-    margin-bottom: 36px;
+  .project-key dt {
+    color: var(--color-jeep-red);
+    font-weight: 700;
   }
 
-  .project-built {
-    margin-bottom: 36px;
+  .project-part {
+    padding: 20px 0 30px;
+    border-top: 3px solid var(--color-ink);
+
+    @media (width > 900px) {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 36em);
+      gap: 0 28px;
+      align-items: baseline;
+      padding: 26px 0 34px;
+    }
+  }
+
+  .project-part ul {
     padding-left: 1.1em;
     list-style: disc;
   }
 
-  .project-built li + li {
-    margin-top: 6px;
+  .project-part li + li {
+    margin-top: 8px;
   }
 
-  .project-built li::marker {
+  .project-part li::marker {
     color: var(--color-jeep-red);
   }
 
-  .project-all {
-    margin-top: 28px;
+  .project-more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 40px;
+    padding-top: 24px;
+    border-top: 3px solid var(--color-ink);
   }
 }
 
@@ -781,7 +800,7 @@
 }
 
 @layer components {
-  /* Résumé */
+  /* Resume */
   .resume {
     max-width: 884px;
     margin: 0 auto;

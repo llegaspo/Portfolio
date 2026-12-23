@@ -9,9 +9,9 @@ for (const [width, height] of SIZES) {
     const start = page.locator("#start");
     await expect(start.getByRole("heading", { level: 1 })).toHaveText("Jed Lordy Legaspo");
     await expect(start).toContainText("iSupply Group, Old.St Labs, Bayoah PH");
-    await expect(start).toContainText("22 projects, with 10 sites live now");
+    await expect(start).toContainText("22 projects, with 11 sites live now");
     await expect(start).toContainText("This is a jeepney.");
-    for (const name of ["Email me", "See my résumé"])
+    for (const name of ["Email me", "See my resume"])
       await expect(start.getByRole("link", { name })).toBeInViewport({ ratio: 1 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   });

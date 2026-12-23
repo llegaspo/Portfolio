@@ -15,12 +15,16 @@ export type Project = {
   line: string;
   /** One or two sentences. */
   summary: string;
-  /** Longer text for the project's own page. */
-  description?: string;
-  built: string[];
-  builtWith: string[];
+  role: string;
+  /** The company, the event or the people it's for. */
+  madeFor: string;
+  /** Why it exists, in a sentence or two. */
+  background: string;
+  /** Two to four things, each starting with a verb. */
+  did: string[];
   /** Leave this out until Jed has written it. Never make it up. */
   hardest?: string;
+  builtWith: string[];
   image?: ProjectImage;
   /** The jeepney passenger drawn when there's no image. */
   passenger: 0 | 1 | 2 | 3 | 4;
@@ -38,10 +42,14 @@ export const PROJECTS: Project[] = [
     line: "Exhibition display store",
     summary:
       "An Australian store for exhibition stands. I built its theme, plugins, cart and checkout.",
-    built: [
-      "The store’s theme",
-      "Plugins for product options, PDF previews, videos, search and quote requests",
-      "Redesigned cart, checkout and account pages",
+    role: "Software engineer",
+    madeFor: "iSupply Group",
+    background:
+      "The store sells printed exhibition stands in several sizes. Customers need to choose options, look at PDFs and ask for a quote, and WooCommerce doesn’t do all of that by itself.",
+    did: [
+      "Built the store’s theme.",
+      "Wrote plugins for product options, PDF previews, videos, search and quote requests.",
+      "Redesigned the cart, checkout and account pages.",
     ],
     builtWith: ["WooCommerce", "PHP", "JavaScript"],
     image: {
@@ -60,16 +68,19 @@ export const PROJECTS: Project[] = [
     line: "Electrical wholesale store",
     summary:
       "An electrical wholesaler with more than 15,000 products. I built its filters, search and checkout.",
-    description:
-      "iSupply Electrical is a live electrical, data, and lighting wholesale storefront I architected and developed from the ground up at iSupply Group. It carries over 15,000 products across categories like lighting, switchgear, cable, and safety equipment, with faceted filtering, catalog-wide search, cart and checkout, and a tradesman registration flow.",
-    built: [
-      "Catalog of 15,000+ products across a deep category taxonomy",
-      "Faceted filtering and product search across the full catalog",
-      "Cart, pricing with GST, and trade registration onboarding",
+    role: "Software engineer",
+    madeFor: "iSupply Group",
+    background:
+      "The store has lights, switches, cable, safety gear and thousands of other parts. Shoppers need to reach the right one without scrolling through pages of results.",
+    did: [
+      "Built the store from scratch.",
+      "Set up the categories, filters and search for the whole catalog.",
+      "Built the cart and checkout, with GST in the pricing.",
+      "Added registration for trade customers.",
     ],
-    builtWith: ["WordPress", "WooCommerce", "PHP", "JavaScript", "Product Search"],
     hardest:
-      "Catalogs of this size punish naive implementations. Category counts, faceted filtering, and search all have to stay responsive while the product tree runs thousands of items deep, so the work centered on query behavior and a navigation structure that stays usable at that scale.",
+      "Category counts, filters and search all get slower as a catalog grows. Most of my time went into the queries behind them, and into a menu that still makes sense with this many products.",
+    builtWith: ["WordPress", "WooCommerce", "PHP", "JavaScript"],
     image: {
       src: "/work/isupply-electrical-1600.webp",
       srcSet: "/work/isupply-electrical-800.webp 800w, /work/isupply-electrical-1600.webp 1600w",
@@ -86,16 +97,18 @@ export const PROJECTS: Project[] = [
     line: "Crane hire site",
     summary:
       "A Sydney crane hire company. I built the site and set up its hosting.",
-    description:
-      "Biglift Cranes is a live client site I developed at iSupply Group, taking it from build through deployment including hosting configuration and production troubleshooting.",
-    built: [
-      "Full site build for an industrial services business",
-      "Custom functionality matched to service and enquiry flows",
-      "Deployment, DNS, and production configuration handled end to end",
+    role: "Software engineer",
+    madeFor: "iSupply Group",
+    background:
+      "Someone hiring a crane wants to know if the company has the right size and how to get a quote.",
+    did: [
+      "Built the full site.",
+      "Wrote custom features for the service and inquiry pages.",
+      "Put it online, including the hosting and DNS, and fixed problems that came up after launch.",
     ],
-    builtWith: ["WordPress", "PHP", "JavaScript", "Hosting & DNS"],
     hardest:
-      "Industrial service businesses have very concrete enquiry paths. The work was keeping the site simple and fast while making it obvious how to get a quote.",
+      "The company has cranes from 16 to 130 tonnes and does many kinds of lifts. Asking for a quote still had to be the obvious next step, so I kept the site simple.",
+    builtWith: ["WordPress", "PHP", "JavaScript"],
     image: {
       src: "/work/biglift-crane-1600.webp",
       srcSet: "/work/biglift-crane-800.webp 800w, /work/biglift-crane-1600.webp 1600w",
@@ -112,16 +125,19 @@ export const PROJECTS: Project[] = [
     line: "Search marketing agency site",
     summary:
       "The group’s search marketing agency. I built the whole site.",
-    description:
-      "iSupply SEO is a live commercial website I architected and developed from the ground up at iSupply Group. The project meant translating the agency's service content into a structured site that could rank, convert, and stay easy to update as the business changed.",
-    built: [
-      "Service-led page architecture for SEO and web packages",
-      "Reusable components and custom functionality built to spec",
-      "Structured data generation without paid plugin dependencies",
+    role: "Software engineer",
+    madeFor: "iSupply Group",
+    background:
+      "The agency needed a site that explains its services and is easy to update when they change.",
+    did: [
+      "Built the whole site.",
+      "Planned the pages around the agency’s SEO and web packages.",
+      "Made reusable sections for building new pages.",
+      "Added structured data for search engines without a paid plugin.",
     ],
-    builtWith: ["WordPress", "Custom PHP", "JavaScript", "CSS", "Structured Data"],
     hardest:
-      "The site had to sell services clearly without feeling like every other agency template. I focused on responsive structure, direct calls to action, and custom implementation that supported both search visibility and conversion.",
+      "Agency websites tend to look alike. I wanted this one to say clearly what the agency sells and what to do next, and still be easy for search engines to read.",
+    builtWith: ["WordPress", "PHP", "JavaScript", "CSS"],
     image: {
       src: "/work/isupply-seo-1600.webp",
       srcSet: "/work/isupply-seo-800.webp 800w, /work/isupply-seo-1600.webp 1600w",
@@ -138,16 +154,18 @@ export const PROJECTS: Project[] = [
     line: "Mobile car repair site",
     summary:
       "A mobile car scratch and dent repair service in Sydney. I improved its pages on phones and connected its lead forms to a CRM.",
-    description:
-      "Scratch HQ is a live client site where I handled responsive UI improvements, CRM integration, and a custom structured-data system. The focus was making the site cleaner, more reliable, and better aligned with search visibility and conversion goals.",
-    built: [
-      "Responsive UI improvements across critical service pages",
-      "CRM integration wired into the lead capture flow",
-      "Custom structured-data system without premium plugin lock-in",
+    role: "Software engineer",
+    madeFor: "iSupply Group",
+    background:
+      "Customers ask for repairs through forms on the site. The pages needed to work better on phones, and the requests needed to go into the company’s CRM.",
+    did: [
+      "Improved the main service pages on phones.",
+      "Connected the lead forms to the CRM.",
+      "Wrote the structured data code, so the site didn’t need a paid plugin for it.",
     ],
-    builtWith: ["WordPress", "PHP", "JavaScript", "Technical SEO", "Responsive CSS"],
     hardest:
-      "The site needed practical improvements supporting SEO and lead capture without adding plugin bloat. Targeted custom work beat layering on another paid tool.",
+      "The site needed better SEO and lead forms, but more plugins would have weighed it down. I wrote a small piece of custom code for each job.",
+    builtWith: ["WordPress", "PHP", "JavaScript", "CSS"],
     image: {
       src: "/work/scratch-hq-1600.webp",
       srcSet: "/work/scratch-hq-800.webp 800w, /work/scratch-hq-1600.webp 1600w",
@@ -164,24 +182,19 @@ export const PROJECTS: Project[] = [
     line: "Issue tracker at Old.St Labs",
     summary:
       "An issue tracker for teams. I helped turn an AI-generated prototype into a production app.",
-    description:
-      "Project Pulse is a multi-project issue and workflow tracking platform I helped re-engineer at Old.St Labs. I built backend functionality in NestJS against AWS DynamoDB, applied single-table data modeling and Zod validation, and systematically replaced mocked functionality with backend-driven workflows — resolving authentication, login, validation, ticket detail, and application-flow issues along the way. Changes shipped through testing, pull requests, rebasing, and engineering code review.",
-    built: [
-      "Nx monorepo with shared libraries and enforced architectural boundaries",
-      "DynamoDB single-table design backing multi-project issue tracking",
-      "Public-link generation for sharing work outside the workspace",
-    ],
-    builtWith: [
-      "Next.js",
-      "NestJS",
-      "Nx",
-      "TypeScript",
-      "AWS DynamoDB",
-      "Zod",
-      "Clean Architecture",
+    role: "Software engineering intern",
+    madeFor: "Old.St Labs",
+    background:
+      "The prototype looked good in a demo, but most of its data was fake and the code wasn’t organized well enough to grow.",
+    did: [
+      "Built backend features in NestJS with a DynamoDB database.",
+      "Replaced the fake data with working backend features.",
+      "Fixed problems with login, validation and the ticket pages.",
+      "Added public links for sharing work outside the team.",
     ],
     hardest:
-      "The starting point was an AI-generated prototype: it demoed well but had no architectural spine, mocked most of its data, and could not scale. The work was migrating it toward real service boundaries and a real data layer without freezing the product. Single-table DynamoDB modeling was the hardest part — access patterns had to be settled up front, because getting the key design wrong is expensive to undo later.",
+      "The database design took the most care. Everything is in one DynamoDB table, so we had to work out every way the app would read its data before choosing the keys. Changing them later is expensive.",
+    builtWith: ["Next.js", "NestJS", "Nx", "TypeScript", "AWS DynamoDB", "Zod"],
     passenger: 0,
     status: "Private",
   },
@@ -192,11 +205,15 @@ export const PROJECTS: Project[] = [
     line: "Internship project",
     summary:
       "My first team job, working through GitHub tickets and code review.",
-    built: [
-      "Fixes for filtering bugs and stale data",
-      "A billing table",
-      "New PostgreSQL models",
-      "A custom decimal validator",
+    role: "Web development intern",
+    madeFor: "Bayoah PH",
+    background:
+      "I picked up tickets on GitHub, fixed them and opened pull requests for the team to review.",
+    did: [
+      "Fixed filters that didn’t work and tables that showed old data.",
+      "Built a billing table.",
+      "Added new PostgreSQL models.",
+      "Wrote a check for decimal numbers that the Zod library didn’t have.",
     ],
     builtWith: ["React", "TypeScript", "PostgreSQL", "Zod"],
     passenger: 1,
@@ -209,16 +226,18 @@ export const PROJECTS: Project[] = [
     line: "Animated brand site",
     summary:
       "A brand site with scroll-driven video. I made its animation faster and improved its blog and pages.",
-    description:
-      "Get Nifty is a brand-heavy website where I improved scroll-based video animation performance, refined the blog and page interfaces, integrated Hygraph CMS content, and improved the overall interaction and visual flow.",
-    built: [
-      "Scroll-tied video animation with improved performance",
-      "Refined blog and page interfaces",
-      "Hygraph CMS content integration",
+    role: "Freelance developer",
+    madeFor: "Get Nifty",
+    background:
+      "The site played video as you scrolled. The animation needed to run faster, and the blog and other pages needed some work.",
+    did: [
+      "Made the scroll animation run faster.",
+      "Improved the design of the blog and other pages.",
+      "Connected the site to Hygraph, where its content is kept.",
     ],
-    builtWith: ["React", "Hygraph", "Animation", "JavaScript", "Content UI"],
     hardest:
-      "Keeping a motion-heavy experience polished without making it noisy or hard to follow. The work centered on animation performance, timing, and smoother transitions.",
+      "When this much moves on a page, a small delay is easy to notice, and too much motion makes the text hard to follow. Most of the work was on speed, timing and smoother transitions.",
+    builtWith: ["React", "JavaScript", "Hygraph"],
     image: {
       src: "/work/get-nifty-1600.webp",
       srcSet: "/work/get-nifty-800.webp 800w, /work/get-nifty-1600.webp 1600w",
@@ -235,25 +254,28 @@ export const PROJECTS: Project[] = [
     line: "Lecture slides into printable notes",
     summary:
       "My own app for turning lecture slides into compact notes to print. It also exports to Word and PowerPoint.",
-    description:
-      "JassyNote turns lecture-slide PDFs into compact handouts designed for printing and annotation. Everything in the standard workflow stays in browser memory: PDF.js renders the source, a deterministic layout engine arranges slides across configurable paper sizes and flows, and the export layer produces print-ready PDF or PNG alongside compatible DOCX and PPTX formats. The responsive workspace also supports deck-matched paper colors, ruled or grid backgrounds, spacing controls, and automatic column reduction when a layout would become unreadable.",
-    built: [
-      "Deterministic A4 and Letter layouts with one to four columns, multiple slide flows, and automatic readability fallbacks",
-      "Local PDF rendering that preserves annotations and highlights without uploading the source document",
-      "PDF, editable and exact-appearance DOCX, editable PPTX, and PNG ZIP exports with configurable paper styling",
+    role: "Design and development",
+    madeFor: "Students who print their slides",
+    background:
+      "Printing lecture slides one to a page uses a lot of paper. JassyNote fits them onto fewer pages and leaves room to write.",
+    did: [
+      "Wrote the layout code that fits slides into one to four columns on A4 or Letter paper.",
+      "Made it use fewer columns when the slides would be too small to read.",
+      "Kept the PDF in the browser, so students don’t have to upload it.",
+      "Added downloads for PDF, Word, PowerPoint and PNG.",
     ],
+    hardest:
+      "A PDF only says where things sit on a page, but Word and PowerPoint want real text and pictures. I rebuild the text and images so they can be edited, and turn anything Office can’t handle into a picture.",
     builtWith: [
       "Next.js",
       "TypeScript",
       "React",
       "PDF.js",
       "pdf-lib",
-      "DOCX",
+      "docx",
       "PptxGenJS",
       "Playwright",
     ],
-    hardest:
-      "A PDF describes final page geometry, while Word and PowerPoint expect editable document objects. I built a point-based layout engine and an export pipeline that preserves text and supported images as editable elements where possible, then falls back to localized rendered layers for vectors, masks, clipping, and other geometry Office formats cannot safely reproduce.",
     image: {
       src: "/work/jassynote-1600.webp",
       srcSet: "/work/jassynote-800.webp 800w, /work/jassynote-1600.webp 1600w",
@@ -270,13 +292,18 @@ export const PROJECTS: Project[] = [
     line: "Image converter",
     summary:
       "My own image converter. It handles big batches without uploading your files.",
-    description:
-      "Luma Convert is a privacy-first image workspace for converting, compressing, resizing, editing, and renaming files in batches. Its default workflow runs locally in the browser with wasm-vips, Web Workers, IndexedDB-backed presets, and ZIP or direct-folder output. I also built an optional server-side SFTP workflow for optimizing assets on an existing website, with encrypted credentials, host-key pinning, restricted remote roots, collision-safe output, and backed-up HTML/CSS reference updates.",
-    built: [
-      "Private batch conversion and compression across JPEG, PNG, WebP, AVIF, HEIC, TIFF, GIF, and BMP",
-      "A bounded Web Worker pool for responsive WASM processing, with resize, metadata, presets, editing, and AI-assisted naming controls",
-      "A secured remote workflow that scans SFTP sites, converts selected assets in place, and safely rewrites supported HTML and CSS references",
+    role: "Design and development",
+    madeFor: "Anyone with a lot of images",
+    background:
+      "Many online converters ask you to upload your pictures first. Luma works in your browser, so they stay on your computer.",
+    did: [
+      "Set up conversion for JPEG, PNG, WebP, AVIF, HEIC, TIFF, GIF and BMP files.",
+      "Added resizing, compressing and renaming for whole batches.",
+      "Built an editor for changing one image at a time.",
+      "Built a tool that converts the images on a website over SFTP and updates its HTML and CSS.",
     ],
+    hardest:
+      "Converting images is heavy work and can freeze a page. I moved it to a limited number of background workers, and one bad file no longer stops the batch. The website tool changes live files, so it makes backups and never overwrites an image.",
     builtWith: [
       "Next.js",
       "TypeScript",
@@ -287,8 +314,6 @@ export const PROJECTS: Project[] = [
       "SFTP",
       "Playwright",
     ],
-    hardest:
-      "Image work is both CPU-heavy and format-dependent, but the interface still has to remain responsive. I moved processing into a bounded worker pool, handled unsupported codecs per item instead of failing the batch, and kept local files inside the browser. The remote workflow required a different safety model: encrypted credentials, SSH host-key verification, path confinement, hard resource limits, backups, and conservative reference rewriting.",
     image: {
       src: "/work/luma-convert-1600.webp",
       srcSet: "/work/luma-convert-800.webp 800w, /work/luma-convert-1600.webp 1600w",
@@ -305,11 +330,15 @@ export const PROJECTS: Project[] = [
     line: "Grade calculators for students",
     summary:
       "Grade calculators and study guides for students in the Philippines.",
-    built: [
-      "Grade calculators",
-      "Study guides",
-      "A word counter",
-      "A study planner",
+    role: "Design and development",
+    madeFor: "Students in the Philippines",
+    background:
+      "Students here often want to know their GWA, our version of a GPA, before the registrar posts it.",
+    did: [
+      "Built calculators for GWA, DepEd grades and final exam scores.",
+      "Made a grade converter with a table students can edit.",
+      "Added study guides with worked examples.",
+      "Added a word counter and a study planner.",
     ],
     builtWith: ["Astro", "Preact"],
     image: {
@@ -328,9 +357,14 @@ export const PROJECTS: Project[] = [
     line: "Document converter",
     summary:
       "Converts Markdown and Jupyter notebooks into documents, slides, ebooks and data files.",
-    built: [
-      "15 conversions that run on your device",
-      "An inspector that reopens each file to show what carried over",
+    role: "Design and development",
+    madeFor: "People who write in Markdown or Jupyter",
+    background:
+      "A table or a link can go missing when a file is converted, and you may not notice until you’ve sent it. Docshift shows you what made it across.",
+    did: [
+      "Built 15 conversions that run on your device.",
+      "Built an inspector that reopens each finished file and shows what carried over.",
+      "Kept IDs like 0017 as text in Excel, so they don’t lose their zeros.",
     ],
     builtWith: ["Astro", "TypeScript"],
     image: {
@@ -348,25 +382,19 @@ export const PROJECTS: Project[] = [
     group: "apps",
     line: "Command-line tool and its guide",
     summary:
-      "A command-line tool and its documentation site.",
-    description:
-      "Sengptr is an independent, unofficial CLI that uses a dedicated Chromium profile to work with a user's existing ChatGPT web account. I built its documentation site as a fast, statically generated Next.js experience with full-text navigation, copyable commands, responsive guides, and a persistent theme. The content covers browser-based sign-in, interactive and one-off prompts, piped input, file attachments, reusable configuration, conversation history, generated files, and the architecture and troubleshooting details behind the browser automation.",
-    built: [
-      "Searchable, statically generated documentation for installation, usage, configuration, architecture, and troubleshooting",
-      "Responsive terminal-inspired interface with persistent dark and light themes and copyable command examples",
-      "Documentation grounded in the Sengptr CLI's dedicated Chromium profile, interactive and one-shot modes, piped input, attachments, and conversation controls",
-    ],
-    builtWith: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Python",
-      "Playwright",
-      "Chromium",
-      "Static Generation",
+      "A command-line tool for using your ChatGPT web account from the terminal, with its own documentation site.",
+    role: "Developer",
+    madeFor: "People who work in a terminal",
+    background:
+      "Sengptr continues Sengpt, an open source tool that had been archived. It’s unofficial, and OpenAI has no part in it.",
+    did: [
+      "Rebuilt it to work through a real Chromium browser with its own profile.",
+      "Made it take one-off questions, longer chats and files piped in from other commands.",
+      "Built a documentation site with search and commands you can copy.",
     ],
     hardest:
-      "Sengptr depends on a rendered web interface rather than a stable API, so the documentation has to explain the tool's limits as clearly as its capabilities. I structured the site around task-focused guides, kept commands aligned with the implementation, and made authentication, account limits, browser challenges, and selector fragility explicit instead of hiding those tradeoffs.",
+      "There’s no official API behind it, so a change to the ChatGPT website can break it. The guides say so and explain how to fix common problems.",
+    builtWith: ["Python", "Playwright", "Next.js", "React", "TypeScript"],
     image: {
       src: "/work/sengptr-1600.webp",
       srcSet: "/work/sengptr-800.webp 800w, /work/sengptr-1600.webp 1600w",
@@ -383,7 +411,16 @@ export const PROJECTS: Project[] = [
     line: "Trip and fare recorder",
     summary:
       "A phone app that records trips and works out fares. I’m still building it.",
-    built: ["Offline trip recording", "Fare calculation", "Cloud backup"],
+    role: "Design and development",
+    madeFor: "Drivers and passengers",
+    background:
+      "Drivers can use FareTrail as a meter, and passengers can follow their own ride. It also records walks and other trips.",
+    did: [
+      "Made trips record and save without internet or an account.",
+      "Built the fare calculation, which uses the distance traveled.",
+      "Built the server for accounts and cloud backup.",
+      "Set up the app in 22 languages.",
+    ],
     builtWith: ["Flutter", "Dart"],
     passenger: 2,
     status: "In progress",
@@ -395,7 +432,16 @@ export const PROJECTS: Project[] = [
     line: "Expense tracker",
     summary:
       "An expense tracker that carries your daily budget over to tomorrow. I’m still building it.",
-    built: ["The phone app", "The sync service", "Its database"],
+    role: "Design and development",
+    madeFor: "People on a daily budget",
+    background:
+      "If you spend less than your limit today, the rest is added to tomorrow. If you go over, tomorrow’s limit gets smaller.",
+    did: [
+      "Built the phone app, which works offline and without an account.",
+      "Made the carried-over amount update when you edit an old expense.",
+      "Added receipt scanning that runs on the phone.",
+      "Built the sync server and its database.",
+    ],
     builtWith: ["Expo", "TypeScript", "PostgreSQL"],
     passenger: 3,
     status: "In progress",
@@ -407,7 +453,16 @@ export const PROJECTS: Project[] = [
     line: "Top-down racing game",
     summary:
       "A top-down racer with six regions, 18 circuits, 12 cars and 54 career events.",
-    built: ["The game", "The server for its accounts, cloud saves and purchases"],
+    role: "Design and development",
+    madeFor: "Android and iPhone players",
+    background:
+      "You win races, earn credits and fill a garage. The whole career can be played offline.",
+    did: [
+      "Built the races, the career and the garage.",
+      "Balanced the career so all 54 events can be won with the first car.",
+      "Added lessons to the first race that point out each control when you need it.",
+      "Built the server for accounts, cloud saves and purchases.",
+    ],
     builtWith: ["Flutter", "TypeScript"],
     image: {
       src: "/work/crown-circuit-1024.webp",
@@ -425,10 +480,15 @@ export const PROJECTS: Project[] = [
     line: "Goo-sorting puzzle, 100 levels",
     summary:
       "A goo-sorting puzzle where finishing a jar can change the whole board.",
-    built: [
-      "100 levels, each checked to be solvable",
-      "A daily puzzle",
-      "A house for the goos",
+    role: "Design and development",
+    madeFor: "Android players",
+    background:
+      "You pour colored goo between jars until each jar holds one color. It plays offline and has no ads.",
+    did: [
+      "Made 100 levels in ten worlds, and a program that checks every level can be finished.",
+      "Added a daily puzzle and a secret puzzle in each world.",
+      "Built a house where the goos you’ve sorted move in.",
+      "Tested updates against older saves, so players keep their progress.",
     ],
     builtWith: ["Flutter"],
     image: {
@@ -438,7 +498,7 @@ export const PROJECTS: Project[] = [
       height: 500,
     },
     passenger: 0,
-    status: "Coming soon",
+    liveUrl: "https://jarmate.fedder.dev",
   },
   {
     id: "nine-stars",
@@ -447,7 +507,15 @@ export const PROJECTS: Project[] = [
     line: "Number merging puzzle",
     summary:
       "A number merging puzzle with a level map and an endless mode.",
-    built: ["The game", "Its tutorial", "Its daily gifts"],
+    role: "Design and development",
+    madeFor: "Android players",
+    background:
+      "You drop numbered blocks into five columns. Two that match join into a bigger one, and a good drop can set off a chain.",
+    did: [
+      "Built the game and its tutorial.",
+      "Made a level map with six landscapes, and an endless mode.",
+      "Added daily gifts, and coins you earn by playing.",
+    ],
     builtWith: ["Godot"],
     image: {
       src: "/work/nine-stars-1024.webp",
@@ -465,16 +533,18 @@ export const PROJECTS: Project[] = [
     line: "Philippine Startup Challenge X",
     summary:
       "A platform that connects clients with informal service workers. It was a Top 25 finalist in Central Visayas at the Philippine Startup Challenge X.",
-    description:
-      "Panday was built for the Philippine Startup Challenge X and reached the Top 25 finalists in Central Visayas. I contributed to the platform's design and improved user flow for users with limited technical experience.",
-    built: [
-      "Client-to-worker connection flow for local services",
-      "Marketplace UX focused on trust and clarity",
-      "Flows designed for low technical literacy",
+    role: "Design and user flow",
+    madeFor: "Philippine Startup Challenge X",
+    background:
+      "Many of the workers Panday is for aren’t used to complicated apps, so finding and taking a job had to be simple.",
+    did: [
+      "Helped design the platform.",
+      "Worked on the steps that connect a client with a worker.",
+      "Made the screens easier for people with little tech experience.",
     ],
-    builtWith: ["React", "Product Design", "Marketplace UX", "Web App"],
     hardest:
-      "The users this platform serves are not comfortable with complex software. Making the flow obvious enough for them, while still credible to a startup competition audience, was the whole design problem.",
+      "Two very different groups had to understand it. Workers needed simple screens, and the judges needed to see a believable business.",
+    builtWith: ["React"],
     image: { src: "/panday.webp", width: 1364, height: 746 },
     passenger: 1,
     status: "Top 25, Central Visayas",
@@ -486,16 +556,18 @@ export const PROJECTS: Project[] = [
     line: "Notion Hackathon app",
     summary:
       "A phone app that guides students through education choices. I led the team that made it in the Notion Hackathon at UP Cebu.",
-    description:
-      "EduRoad was developed during the Notion Hackathon at UP Cebu as a mobile app helping students navigate educational pathways. I led the team and built the Flutter application while integrating AI-oriented and API-backed functionality.",
-    built: [
-      "Mobile-first learning pathway experience",
-      "AI-assisted guidance and recommendation flows",
-      "API-backed educational content and interactions",
+    role: "Team lead and Flutter developer",
+    madeFor: "Notion Hackathon, UP Cebu",
+    background:
+      "Students have a lot of education options to sort through. EduRoad guides them and uses AI to suggest some.",
+    did: [
+      "Led the team.",
+      "Built the app in Flutter.",
+      "Connected it to the AI and content APIs.",
     ],
-    builtWith: ["Flutter", "Dart", "Android Studio", "REST APIs", "AI Features"],
     hardest:
-      "Combining AI and API-driven functionality inside a hackathon build without losing usability. The focus was keeping the app practical and responsive under time pressure.",
+      "We had to connect the AI features during the hackathon and still end up with an app that was easy to use.",
+    builtWith: ["Flutter", "Dart", "REST APIs"],
     image: { src: "/eduroad.webp", width: 1376, height: 768 },
     passenger: 0,
     status: "Team lead",
@@ -507,16 +579,17 @@ export const PROJECTS: Project[] = [
     line: "IBPAP Hackathon app",
     summary:
       "A marketplace app for small vendors, made in the IBPAP Hackathon.",
-    description:
-      "PALengke is a React Native app for small vendors, built during the IBPAP Hackathon (Can You HackIT?). I implemented interface designs from Figma and contributed to cross-platform frontend development under hackathon time constraints.",
-    built: [
-      "Marketplace flows for buyers and small vendors",
-      "Figma designs translated to working screens at hackathon speed",
-      "Cross-platform frontend implementation",
+    role: "Frontend developer",
+    madeFor: "IBPAP Hackathon (Can You HackIT?)",
+    background:
+      "Palengke is the Filipino word for a public market. The app gives small vendors a place to sell to buyers online.",
+    did: [
+      "Turned Figma designs into working screens.",
+      "Worked on the buyer and vendor screens for Android and iPhone.",
     ],
-    builtWith: ["React Native", "TypeScript", "Figma", "Mobile UI", "Rapid Prototyping"],
     hardest:
-      "The product needed to feel complete under tight hackathon constraints. The work focused on translating design quickly while keeping screens coherent and usable.",
+      "We had to turn the designs into code quickly, and every screen still had to feel like part of the same app.",
+    builtWith: ["React Native", "TypeScript", "Figma"],
     image: { src: "/PALengke.webp", width: 1376, height: 768 },
     passenger: 3,
     status: "Hackathon",
@@ -528,16 +601,18 @@ export const PROJECTS: Project[] = [
     line: "Campus announcements site",
     summary:
       "A coursework site that makes campus announcements easier to publish and find.",
-    description:
-      "A coursework project built to make school announcements easier to publish and easier to find. I worked on the frontend and part of the backend, shaping a more usable announcement flow for campus updates.",
-    built: [
-      "Centralized announcement publishing for students",
-      "Responsive reading experience across devices",
-      "Structured frontend backed by dynamic content workflows",
+    role: "Frontend and some backend",
+    madeFor: "A university class",
+    background:
+      "Campus announcements needed one place where they’re easy to post and easy to find.",
+    did: [
+      "Worked on the frontend and part of the backend.",
+      "Made the pages for posting and reading announcements.",
+      "Made the site work on phones and computers.",
     ],
-    builtWith: ["Next.js", "React", "TypeScript", "Web Forms", "Content Management"],
     hardest:
-      "Balancing a clean user-facing presentation against coursework constraints and backend integration needs.",
+      "Connecting the pages to the backend and keeping them simple in the time we had for the class.",
+    builtWith: ["Next.js", "React", "TypeScript"],
     image: { src: "/announcementWebsite.webp", width: 1350, height: 748 },
     passenger: 4,
     status: "Coursework",
@@ -575,6 +650,12 @@ export function bestProjects(): Project[] {
   return BEST_PROJECT_IDS.map(getProject).filter(
     (project): project is Project => project !== undefined,
   );
+}
+
+/** The page to read next: the best projects first, then each group in order. */
+export function nextProject(id: string): Project {
+  const order = [...bestProjects(), ...GROUPS.flatMap((group) => otherProjects(group.id))];
+  return order[(order.findIndex((project) => project.id === id) + 1) % order.length];
 }
 
 export function otherProjects(group: ProjectGroup): Project[] {

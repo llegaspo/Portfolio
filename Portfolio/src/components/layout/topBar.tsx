@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Jeepney } from "../jeepney/jeepney";
 
 const PAGES = [
-  { to: "/resume", label: "Résumé" },
+  { to: "/resume", label: "Resume" },
   { to: "/github", label: "GitHub" },
   { to: "/contact", label: "Contact" },
 ];

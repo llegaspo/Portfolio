@@ -36,7 +36,7 @@ export default function FirstScreen() {
             Email me
           </a>
           <Link className="button button-plain" to="/resume">
-            See my résumé
+            See my resume
           </Link>
         </div>
       </div>

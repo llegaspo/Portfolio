@@ -6,9 +6,19 @@ test("every project has a page", async ({ page }) => {
     await page.goto(`/project/${project.id}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(project.title);
     await expect(page.getByRole("link", { name: /^Visit site/ })).toHaveCount(project.liveUrl ? 1 : 0);
-    await expect(page.getByRole("heading", { name: "The hardest part" })).toHaveCount(project.hardest ? 1 : 0);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText([
+      "Background", "What I did", ...(project.hardest ? ["The hardest part"] : []),
+    ]);
+    await expect(page.locator(".project-key dt")).toHaveText(["My role", "Made for", "Built with"]);
     await expect(page).toHaveTitle(`${project.title} | Jed Lordy Legaspo`);
   }
+});
+
+test("the next project link leads to the next page's top", async ({ page }) => {
+  await page.goto("/project/jassynote");
+  await page.getByRole("link", { name: "Luma Convert" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Luma Convert");
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
 /** Scrolls without animation, then waits until the page has noticed. */
