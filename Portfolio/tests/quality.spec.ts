@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 const PATHS = ["/", "/contact", "/resume", "/github", "/project/jassynote", "/project/faretrail"];
 
 const open = async (page: Page, path: string, width: number, height = 900) => {
-  await page.route("**/api/github**", (route) => route.fulfill({ status: 500, json: { error: "off" } }));
+  await page.route("**/github.json", (route) => route.fulfill({ status: 500, json: { error: "off" } }));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width, height });
   await page.goto(path);

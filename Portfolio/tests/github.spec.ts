@@ -41,7 +41,7 @@ const answer = {
 };
 
 const reply = (page: Page, status: number, json: unknown) =>
-  page.route("**/api/github**", (route) => route.fulfill({ status, json }));
+  page.route("**/github.json", (route) => route.fulfill({ status, json }));
 
 test("shows repositories", async ({ page }) => {
   await reply(page, 200, answer);

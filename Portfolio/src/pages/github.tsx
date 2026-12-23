@@ -98,7 +98,7 @@ export default function Github() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    fetchJson<Answer>("/api/github")
+    fetchJson<Answer>("/github.json")
       .then(({ errors, data }) => {
         if (errors || !data?.user) throw new Error("GitHub sent no profile");
         setUser(data.user);

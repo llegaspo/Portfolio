@@ -4,7 +4,7 @@ for (const path of ["/", "/contact", "/resume", "/github", "/project/jassynote",
   test(`${path} opens directly without errors`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.route("**/api/github**", (route) =>
+    await page.route("**/github.json", (route) =>
       route.fulfill({ status: 500, json: { error: "off" } }),
     );
 

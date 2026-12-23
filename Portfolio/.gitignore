@@ -31,3 +31,6 @@ dist-ssr
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# My GitHub activity, saved by scripts/save-github.mjs
+/public/github.json
