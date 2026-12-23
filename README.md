@@ -5,34 +5,31 @@
 ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
 
 ## 📖 Overview
 
 This repository houses the source code for my personal portfolio. It is designed to be fast, type-safe, and responsive.
 
-It serves as a central hub for my professional history, hackathon achievements, and technical projects. While the repository contains a traditional backend structure, the live site is optimized using a **Serverless** architecture.
+It serves as a central hub for my professional history, hackathon achievements, and technical projects. The live site at [me.fedder.dev](https://me.fedder.dev) is a set of plain files on my own server.
 
-## 📂 Project Structure & Architecture
+## 📂 Project Structure
 
-This repository is structured as a monorepo containing both client and server code:
-
-* **`frontend/`**: The main application built with **Vite**, **React**, and **TypeScript**. This is the active directory deployed to Vercel.
-* **`backend/`**: Contains a standalone server implementation. *Note: This directory is currently **unused** in production.*
-* **Serverless Functions**: Instead of deploying the standalone backend, I utilize Vercel's serverless capabilities (via the `api/` directory within the frontend or root configuration) to handle dynamic requests. This ensures lower latency and easier scaling.
+* **`Portfolio/`**: The website, built with **Vite**, **React** and **TypeScript**.
+* **`backend/`**: An early server. The live site doesn't use it.
+* **`.github/workflows/site.yml`**: Tests the site and publishes it.
 
 ## 🚀 Tech Stack
 
 * **Build Tool:** [Vite](https://vitejs.dev/) (for lightning-fast HMR and bundling)
 * **Language:** [TypeScript](https://www.typescriptlang.org/) (for robust type safety)
 * **Styling:** [Tailwind CSS](https://tailwindcss.com/) (utility-first styling)
-* **Deployment:** [Vercel](https://vercel.com/)
+* **Hosting:** My VPS, with [Caddy](https://caddyserver.com/)
 
-## 📂 Architecture: Serverless API
+## 📦 Publishing
 
-Unlike a traditional static site, this portfolio leverages the **Vercel** deployment model. 
-* **Frontend:** The UI is built with Vite and React, served from the root.
-* **Backend:** (Ignore the backend directoryLocated in the `/api` folder. These files are automatically deployed as serverless functions, handling dynamic tasks (like contact form submissions or fetching live data) directly within the same repository.
+Each merge into `main` is tested, built and sent to the VPS. The server keeps the last five releases, so an update can be undone.
+
+The GitHub page reads `github.json`. The workflow makes that file from my public GitHub profile, and refreshes it once a day.
 
 ## 🌟 Portfolio Sections
 
@@ -57,34 +54,20 @@ Detailed case studies of my development work, ranging from academic capstones to
 
 ## 🛠️ Local Development
 
-To run this portfolio locally:
+You need Node 24 and pnpm.
 
-1.  **Clone the repository**
-    ```bash
-    git clone [https://github.com/yourusername/portfolio.git](https://github.com/yourusername/portfolio.git)
-    cd portfolio
-    ```
+```bash
+git clone https://github.com/llegaspo/Portfolio.git
+cd Portfolio/Portfolio
+pnpm install
+pnpm dev
+```
 
-2.  **Navigate to the frontend**
-    ```bash
-    cd frontend
-    ```
+To see the GitHub page with real activity, save it first:
 
-3.  **Install dependencies**
-    ```bash
-    npm install
-    ```
-
-4.  **Run the development server**
-    ```bash
-    npm run dev
-    ```
-
-5.  **Test Serverless Functions (Optional)**
-    To simulate the Vercel serverless environment locally:
-    ```bash
-    npx vercel dev
-    ```
+```bash
+GITHUB_TOKEN=$(gh auth token) node scripts/save-github.mjs public/github.json
+```
 
 ## 📬 Contact
 

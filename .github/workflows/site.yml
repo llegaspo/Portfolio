@@ -1,0 +1,62 @@
+name: Site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 19 * * *' # Every day at 3:17 AM in Cebu, for new GitHub activity.
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: Portfolio
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          version: 12.3.4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: Portfolio/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      # The daily run publishes a commit that already passed these.
+      - name: Check the code
+        if: github.event_name != 'schedule'
+        run: |
+          pnpm lint
+          pnpm test
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils # pdftotext, for the resume test
+          pnpm test:e2e
+      # The browser tests build with placeholder keys, so the real build comes after them.
+      - name: Build
+        env:
+          VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ vars.VITE_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}
+        run: pnpm build
+      - name: Save my GitHub activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/save-github.mjs dist/github.json
+      - name: Publish to the VPS
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.SITE_PUBLISH == 'true'
+        env:
+          CONTACT_KEYS: ${{ vars.VITE_EMAILJS_SERVICE_ID && vars.VITE_EMAILJS_TEMPLATE_ID && vars.VITE_EMAILJS_PUBLIC_KEY && 'set' }}
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_USER: ${{ vars.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: bash scripts/publish.sh
