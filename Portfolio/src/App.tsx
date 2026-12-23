@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import ScrollToTop from "./components/layout/scrollToTop";
+import ScrollKeeper from "./components/layout/scrollKeeper";
 import Home from "./pages/home";
 import Github from "./pages/github";
 import Contact from "./pages/contact";
@@ -10,7 +10,7 @@ import NotFound from "./pages/notFound";
 function App() {
   return (
     <>
-      <ScrollToTop />
+      <ScrollKeeper />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/github" element={<Github />} />

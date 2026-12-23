@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const LINKS = [["Jobs", "experience"], ["Projects", "projects"], ["More work", "more"], ["Contact", "contact"]] as const;
 
-for (const [width, height] of [[390, 844], [820, 1180], [1440, 900]] as const) {
+for (const [width, height] of [[320, 640], [360, 740], [390, 844], [820, 1180], [1440, 900]] as const) {
   test(`every stop works at ${width}px`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width, height });
@@ -11,6 +11,8 @@ for (const [width, height] of [[390, 844], [820, 1180], [1440, 900]] as const) {
     const road = page.getByRole("navigation", { name: "Sections" });
     for (const [name, id] of LINKS) {
       const link = road.getByRole("link", { name });
+      // One line of text. A second line would be hidden behind the road.
+      expect((await link.boundingBox())!.height).toBeLessThan(32);
       await link.click();
       await expect(link).toHaveAttribute("aria-current", "true");
       await expect(page.locator(`#${id}`)).toBeInViewport();
@@ -70,3 +72,25 @@ test("the road comes back after a message is sent", async ({ page }) => {
   await page.evaluate(() => document.querySelector("#projects")!.scrollIntoView({ behavior: "instant" }));
   await expect(page.getByRole("navigation", { name: "Sections" })).toBeInViewport();
 });
+
+for (const width of [390, 1440]) {
+  test(`the road never covers the link in use at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const links = await page.locator("main a:not([tabindex]), main button").count();
+    const covered: string[] = [];
+    for (let i = 0; i < links; i++) {
+      await page.keyboard.press("Tab");
+      await page.waitForTimeout(30);
+      const name = await page.evaluate(() => {
+        const focused = document.activeElement!;
+        const road = document.querySelector(".road")!;
+        const behind = focused.getBoundingClientRect().bottom > road.getBoundingClientRect().top;
+        return behind && !road.contains(focused) ? focused.textContent : null;
+      });
+      if (name) covered.push(name);
+    }
+    expect(covered).toEqual([]);
+  });
+}
