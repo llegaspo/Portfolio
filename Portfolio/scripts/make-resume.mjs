@@ -1,4 +1,4 @@
-// Prints the résumé page to public/resume.pdf. Run `pnpm build` first.
+// Prints the resume page to public/resume.pdf. Run `pnpm build` first.
 import { chromium } from "@playwright/test";
 import { preview } from "vite";
 

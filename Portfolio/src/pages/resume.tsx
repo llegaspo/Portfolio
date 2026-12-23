@@ -27,7 +27,7 @@ function ResumeSection({ title, children }: { title: string; children: ReactNode
 
 /** `pnpm resume` prints this page to public/resume.pdf. Run it after any change here. */
 export default function Resume() {
-  usePageTitle("Résumé");
+  usePageTitle("Resume");
 
   return (
     <>

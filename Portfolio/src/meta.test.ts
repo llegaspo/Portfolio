@@ -17,6 +17,16 @@ test("analytics and Google verification are kept", () => {
   expect(existsSync("google7cbb01c6148d96cc.html")).toBe(true);
 });
 
+test("the tab and home screen icons are the jeepney logo", () => {
+  expect(html).toContain('<link rel="icon" type="image/svg+xml" href="/favicon.svg" />');
+  expect(html).toContain('<link rel="icon" type="image/png" sizes="96x96" href="/logo.png" />');
+  expect(html).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png" />');
+  expect(readFileSync("public/favicon.svg", "utf8")).toContain("#ffc814");
+  // A PNG keeps its width in bytes 16 to 19.
+  expect(readFileSync("public/logo.png").readUInt32BE(16)).toBe(96);
+  expect(readFileSync("public/apple-touch-icon.png").readUInt32BE(16)).toBe(180);
+});
+
 test("search engines get the same skills as the home page", () => {
   const [, data] = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)!;
   expect(JSON.parse(data).knowsAbout).toEqual(HOME_SKILLS.flatMap((group) => group.items));
