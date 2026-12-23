@@ -16,6 +16,7 @@ export default function ContactForm() {
 
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === "sending") return;
     const form = event.currentTarget;
     setStatus("sending");
     try {
@@ -44,7 +45,12 @@ export default function ContactForm() {
         <label htmlFor="message">Message</label>
         <textarea id="message" name="message" rows={6} required />
       </div>
-      <button className="button" type="submit" disabled={status === "sending"}>
+      {/* Not "disabled", which would drop the keyboard's place on the page. */}
+      <button
+        className="button"
+        type="submit"
+        aria-disabled={status === "sending"}
+      >
         {status === "sending" ? "Sending…" : "Send message"}
       </button>
       <p role="status">
