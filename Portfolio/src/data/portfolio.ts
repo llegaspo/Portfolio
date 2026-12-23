@@ -25,6 +25,8 @@ export type Experience = {
   summary?: string;
   stack?: string[];
   bullets: string[];
+  /** The short version for the home page. */
+  home: { title: string; dates: string; line: string };
 };
 
 export type FeaturedProject = {
@@ -149,13 +151,19 @@ export const CAPABILITIES: Capability[] = [
 export const EXPERIENCES: Experience[] = [
   {
     role: "Software Engineer",
-    company: "iSupply Group Pty Ltd",
+    company: "iSupply Group",
     monogram: "IS",
-    period: "January 2026 – July 2026",
+    period: "January 2026 – December 2026",
     summary:
       "Owned build and delivery for the group's client websites, from greenfield builds to production operations.",
     stack: ["WordPress", "JavaScript", "Liquid", "Shopify", "PHP"],
+    home: {
+      title: "Software engineer",
+      dates: "Jan to Dec 2026",
+      line: "I built four stores and sites, improved a fifth, and looked after their hosting.",
+    },
     bullets: [
+      "Built isupplydisplays.com.au on WooCommerce, with a custom theme and plugins for product options, PDF previews, videos, search and quote requests, and redesigned its cart, checkout and account pages.",
       "Architected and developed isupplyseo.com.au and isupplyelectrical.com.au from the ground up, building reusable components, custom functionality, and integrations around business-specific requirements.",
       "Engineered custom WordPress plugins and extensions for multi-step client onboarding, content filtering, structured data generation, and Kadence functionality, reducing reliance on paid third-party solutions.",
       "Enhanced scratchhq.au through responsive UI improvements, CRM integration, and a custom structured-data system; developed bigliftcrane.com.au and contributed custom functionality to Shopify client projects.",
@@ -164,13 +172,18 @@ export const EXPERIENCES: Experience[] = [
     ],
   },
   {
-    role: "Software Engineer",
+    role: "Software Engineering Intern",
     company: "Old.St Labs",
     monogram: "OL",
     period: "June 2026 – July 2026",
     summary:
       "Re-engineered Project Pulse, a multi-project issue and workflow tracking platform, toward a scalable production architecture.",
     stack: ["Next.js", "NestJS", "Nx", "TypeScript", "DynamoDB", "Zod"],
+    home: {
+      title: "Software engineering intern",
+      dates: "June to July 2026",
+      line: "I helped turn an AI-generated prototype into a production app.",
+    },
     bullets: [
       "Contributed to the re-engineering of Project Pulse, a multi-project issue and workflow tracking platform, migrating an AI-generated prototype toward a scalable architecture using Next.js, NestJS, Nx, TypeScript, shared libraries, and clean architecture principles.",
       "Built backend functionality with NestJS and AWS DynamoDB, applying single-table data modeling, API integration, Zod validation, and real production data integration.",
@@ -187,9 +200,14 @@ export const EXPERIENCES: Experience[] = [
     summary:
       "Delivered production websites and web applications for individuals and small businesses, end to end.",
     stack: ["React", "TypeScript", "JavaScript", "Firebase", "Hygraph"],
+    home: {
+      title: "Websites and web apps",
+      dates: "2021 to Feb 2026",
+      line: "I handled each job from the first call to launch.",
+    },
     bullets: [
       "Designed and delivered production websites and web applications for individuals and small businesses, managing projects from requirements gathering and technical planning through development, deployment, and post-launch support.",
-      "Enhanced getnifty.xyz by improving scroll-based video animation performance, refining blog and page interfaces, integrating content from Hygraph CMS, and improving overall interaction and visual flow.",
+      "Enhanced the Get Nifty brand site by improving scroll-based video animation performance, refining blog and page interfaces, integrating content from Hygraph CMS, and improving overall interaction and visual flow.",
       "Built responsive applications using React, TypeScript, JavaScript, and Firebase, implementing frontend, authentication, database, and backend functionality according to client requirements and project constraints.",
       "Worked directly with clients to translate business requirements into production features, troubleshoot technical and deployment issues, and iteratively improve applications based on stakeholder feedback.",
     ],
@@ -202,6 +220,11 @@ export const EXPERIENCES: Experience[] = [
     summary:
       "First team-based engineering environment: GitHub workflows, code review, and full-stack ticket work.",
     stack: ["React", "TypeScript", "PostgreSQL", "Zod"],
+    home: {
+      title: "Web development intern",
+      dates: "Sept to Nov 2024",
+      line: "I fixed React bugs, built a billing table and added database models.",
+    },
     bullets: [
       "Completed development tasks through GitHub-based team workflows, implementing fixes independently and opening pull requests for review.",
       "Resolved frontend and data display issues in React and TypeScript, including filtering bugs, stale state, and incorrect table output.",
@@ -670,25 +693,47 @@ export const EDUCATION = {
   ],
 };
 
-/** Mirrors the resume's Technical Skills section. */
-export const SKILLS = {
-  languages: ["TypeScript", "JavaScript", "HTML", "CSS", "Liquid"],
-  frontend: ["React", "Next.js", "React Native", "Tailwind CSS"],
-  backend: [
-    "NestJS",
-    "Firebase",
-    "PostgreSQL",
-    "DynamoDB",
-    "Zod",
-    "tRPC",
-    "REST APIs",
-  ],
-  platforms: ["AWS", "Nx", "Git/GitHub", "WordPress", "Shopify", "Hygraph"],
-};
+/** The full list, used on the résumé. */
+export const SKILL_GROUPS: { label: string; items: string[] }[] = [
+  {
+    label: "Languages",
+    items: ["TypeScript", "JavaScript", "PHP", "HTML", "CSS", "Liquid"],
+  },
+  {
+    label: "Frontend & Mobile",
+    items: ["React", "Next.js", "Astro", "React Native", "Tailwind CSS"],
+  },
+  {
+    label: "Backend & Data",
+    items: [
+      "NestJS",
+      "Firebase",
+      "PostgreSQL",
+      "DynamoDB",
+      "Zod",
+      "tRPC",
+      "REST APIs",
+    ],
+  },
+  { label: "Games & Phone Apps", items: ["Flutter", "Expo", "Godot"] },
+  {
+    label: "Platforms & Tools",
+    items: [
+      "WordPress",
+      "WooCommerce",
+      "Shopify",
+      "AWS",
+      "Nx",
+      "Git/GitHub",
+      "Hygraph",
+    ],
+  },
+];
 
-export const SKILL_GROUPS = [
-  { label: "Languages", items: SKILLS.languages, dot: "bg-accent-400" },
-  { label: "Frontend & Mobile", items: SKILLS.frontend, dot: "bg-sky-400" },
-  { label: "Backend & Data", items: SKILLS.backend, dot: "bg-emerald-400" },
-  { label: "Platforms & Tools", items: SKILLS.platforms, dot: "bg-amber-400" },
+/** The shorter version for the home page. */
+export const HOME_SKILLS: { label: string; items: string[] }[] = [
+  { label: "Front end", items: ["React", "Next.js", "Astro", "TypeScript"] },
+  { label: "Back end", items: ["NestJS", "PostgreSQL", "DynamoDB", "PHP"] },
+  { label: "Stores", items: ["WooCommerce", "WordPress"] },
+  { label: "Apps and games", items: ["Flutter", "Expo", "Godot"] },
 ];
