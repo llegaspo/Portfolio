@@ -284,7 +284,8 @@
     }
   }
 
-  .band a:not(.button) {
+  /* :where keeps this easy to override, as the list names do. */
+  .band a:where(:not(.button)) {
     color: var(--color-jeep-blue);
     font-weight: 700;
     text-decoration: underline;

@@ -20,6 +20,7 @@ function Picture({ project: { group, image, passenger, title } }: { project: Pro
     <img
       className="project-picture"
       {...image}
+      fetchPriority="high"
       sizes="(min-width: 1201px) 1136px, calc(100vw - 36px)"
       alt={group === "games" ? `${title} artwork` : `${title} screenshot`}
     />

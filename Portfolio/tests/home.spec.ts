@@ -64,3 +64,18 @@ test("the shorter lists hold the other 17 projects", async ({ page }) => {
   await expect(page.locator("#more")).toContainText("Top 25, Central Visayas");
   await expect(page.locator("#more")).toContainText("1.36, where 1.00 is the highest");
 });
+
+test("names in the shorter lists use their group's color", async ({ page }) => {
+  await page.goto("/");
+  for (const [name, color] of [
+    ["iSupply SEO", "rgb(23, 70, 168)"],
+    ["Fedder", "rgb(183, 21, 35)"],
+    ["Nine Stars", "rgb(8, 121, 75)"],
+    ["Panday", "rgb(122, 61, 0)"],
+  ]) {
+    const link = page.locator("#more").getByRole("link", { name, exact: true });
+    await expect(link).toHaveCSS("color", color);
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+    await expect(link).toHaveCSS("font-weight", "400");
+  }
+});

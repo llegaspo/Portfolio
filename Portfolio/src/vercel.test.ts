@@ -19,3 +19,12 @@ test("page addresses go to the app", () => {
 test("api addresses are left alone", () => {
   expect(loadRule().pattern.test("/api/github")).toBe(false);
 });
+
+test("missing files are not found, instead of showing the home page", () => {
+  for (const path of ["/favicon.ico", "/work/missing.webp", "/project-pulse.webp"])
+    expect(loadRule().pattern.test(path), path).toBe(false);
+});
+
+test("search engines can read robots.txt", () => {
+  expect(readFileSync("public/robots.txt", "utf8")).toBe("User-agent: *\nAllow: /\n");
+});
