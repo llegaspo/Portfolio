@@ -260,6 +260,233 @@
       width: var(--jeepney);
     }
   }
+
+  /* Home page sections */
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 18px;
+
+    @media (width > 900px) {
+      padding: 0 32px;
+    }
+  }
+
+  .band {
+    padding: 56px 0;
+
+    @media (width > 900px) {
+      padding: 84px 0;
+    }
+  }
+
+  .band-butter {
+    background: var(--color-butter);
+  }
+
+  .band :is(h2, h3),
+  .more-name {
+    font-family: var(--font-sign);
+    font-weight: 400;
+    line-height: 0.95;
+  }
+
+  .band h2 {
+    margin-bottom: 20px;
+    font-size: clamp(44px, 5vw, 66px);
+
+    @media (width > 900px) {
+      margin-bottom: 30px;
+    }
+  }
+
+  .band a {
+    color: var(--color-jeep-blue);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .jobs li {
+    padding: 15px 0 17px;
+    border-top: 3px solid var(--color-ink);
+
+    @media (width > 900px) {
+      display: grid;
+      grid-template-columns: 210px 300px 1fr;
+      gap: 0 28px;
+      align-items: baseline;
+      padding: 20px 0 22px;
+    }
+  }
+
+  .jobs h3 {
+    color: var(--color-jeep-blue);
+    font-size: 33px;
+  }
+
+  .jobs li > p:last-child {
+    margin-top: 5px;
+  }
+
+  .jobs-dates {
+    color: var(--color-jeep-red);
+    font-weight: 700;
+  }
+
+  .best {
+    display: grid;
+    gap: 34px;
+
+    @media (width > 900px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 46px 40px;
+    }
+  }
+
+  .best-picture {
+    display: block;
+    overflow: hidden;
+    background: #3a3940;
+  }
+
+  .best-picture img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.3s;
+  }
+
+  .best-picture:hover img {
+    transform: scale(1.03);
+  }
+
+  .best h3 {
+    margin: 12px 0 3px;
+    color: var(--color-jeep-red);
+    font-size: 34px;
+  }
+
+  .best article > p {
+    max-width: 34em;
+    margin-bottom: 6px;
+  }
+
+  .best-links {
+    display: flex;
+    gap: 22px;
+  }
+
+  .best-links a {
+    padding: 6px 0;
+  }
+
+  @media (width > 900px) {
+    .best h3 {
+      margin-top: 16px;
+      font-size: 38px;
+    }
+
+    .best article:first-child {
+      display: grid;
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-columns: 1.55fr 1fr;
+      grid-column: 1 / -1;
+      column-gap: 40px;
+    }
+
+    .best article:first-child .best-picture {
+      grid-row: 1 / 5;
+    }
+
+    .best article:first-child h3 {
+      align-self: end;
+      font-size: 52px;
+    }
+
+    .best article:first-child > p {
+      font-size: 21px;
+    }
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 38px 28px;
+
+    @media (width > 1100px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .more [data-color="blue"] { --group: var(--color-jeep-blue); }
+  .more [data-color="red"] { --group: var(--color-jeep-red); }
+  .more [data-color="green"] { --group: var(--color-jeep-green); }
+  .more [data-color="brown"] { --group: var(--color-jeep-brown); }
+
+  .more h3 {
+    padding: 12px 14px 9px;
+    background: var(--group);
+    color: #fff;
+    font-size: 24px;
+    white-space: nowrap;
+  }
+
+  .more li {
+    padding: 15px 0 14px;
+    border-bottom: 2px solid #dcdae4;
+  }
+
+  .more .more-name {
+    display: block;
+    color: var(--group);
+    font-size: 28px;
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .more .more-name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .more li p {
+    margin: 1px 0 2px;
+    line-height: 1.35;
+  }
+
+  .more .more-status {
+    color: #57536b;
+    font-weight: 700;
+  }
+
+  .facts {
+    display: grid;
+    gap: 36px 60px;
+    margin-top: 52px;
+
+    @media (width > 900px) {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 74px;
+    }
+  }
+
+  .facts h2 {
+    margin-bottom: 12px;
+    font-size: 42px;
+  }
+
+  .facts dl > div {
+    display: grid;
+    grid-template-columns: 8.2em 1fr;
+    padding: 4px 0;
+  }
+
+  .facts dt {
+    font-weight: 700;
+  }
 }
 
 @keyframes blink {

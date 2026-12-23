@@ -26,7 +26,7 @@ export type Experience = {
   stack?: string[];
   bullets: string[];
   /** The short version for the home page. */
-  home: { title: string; dates: string; line: string };
+  home: { name?: string; title: string; dates: string; line: string };
 };
 
 export type FeaturedProject = {
@@ -201,6 +201,7 @@ export const EXPERIENCES: Experience[] = [
       "Delivered production websites and web applications for individuals and small businesses, end to end.",
     stack: ["React", "TypeScript", "JavaScript", "Firebase", "Hygraph"],
     home: {
+      name: "Freelance",
       title: "Websites and web apps",
       dates: "2021 to Feb 2026",
       line: "I handled each job from the first call to launch.",
@@ -690,6 +691,11 @@ export const EDUCATION = {
     "University Scholar (2023–2024, 2nd sem; 2024–2025, 1st & 2nd sem)",
     "College Scholar (2023–2024, 1st sem)",
     "DOST-SEI Scholar",
+  ],
+  home: [
+    { label: "Degree", value: "BS Computer Science, expected June 2027" },
+    { label: "GWA", value: "1.36, where 1.00 is the highest" },
+    { label: "Scholar", value: "University Scholar and DOST-SEI Scholar" },
   ],
 };
 

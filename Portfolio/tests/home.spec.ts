@@ -40,3 +40,27 @@ test("nothing moves when reduced motion is on", async ({ page }) => {
   await page.goto("/");
   expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
 });
+
+test("jobs show dates, titles and one sentence", async ({ page }) => {
+  await page.goto("/");
+  const rows = page.locator("#experience li");
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(0)).toContainText("Jan to Dec 2026");
+  await expect(rows.nth(1)).toContainText("Software engineering intern");
+  await expect(rows.nth(2)).toContainText("2021 to Feb 2026");
+});
+
+test("best projects are in order, with working links", async ({ page }) => {
+  await page.goto("/");
+  const best = page.locator("#projects article");
+  await expect(best.getByRole("heading")).toHaveText(["iSupply Displays", "iSupply Electrical", "Biglift Cranes", "JassyNote", "Luma Convert"]);
+  await expect(best.getByRole("link", { name: "Visit site" })).toHaveCount(5);
+  await expect(best.nth(3).getByRole("link", { name: "See details" })).toHaveAttribute("href", "/project/jassynote");
+});
+
+test("the shorter lists hold the other 17 projects", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#more li a[href^='/project/']")).toHaveCount(17);
+  await expect(page.locator("#more")).toContainText("Top 25, Central Visayas");
+  await expect(page.locator("#more")).toContainText("1.36, where 1.00 is the highest");
+});
