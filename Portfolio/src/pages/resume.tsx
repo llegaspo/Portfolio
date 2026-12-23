@@ -22,19 +22,30 @@ function ResumeSection({ title, children }: { title: string; children: ReactNode
   );
 }
 
+/** Shows `**words**` in bold. */
+function Bold({ text }: { text: string }) {
+  return text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
+
 function Lines({ list }: { list: ResumeLine[] }) {
   return (
     <ul>
-      {list.map(({ name, url, text }) => (
+      {list.map(({ name, note, url, text }) => (
         <li key={name}>
           <strong>{name}</strong>
+          {note && (
+            <>
+              {" "}
+              (<em>{note}</em>)
+            </>
+          )}
           {url && (
             <>
               {" "}
               (<a href={url}>{withoutProtocol(url)}</a>)
             </>
           )}
-          : {text}
+          : <Bold text={text} />
         </li>
       ))}
     </ul>
@@ -65,12 +76,13 @@ export default function Resume() {
 
         <h1>{PROFILE.name}</h1>
         <p className="resume-contact">
-          <span>Cebu City, Philippines</span>
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
           <a href={`tel:${PROFILE.phoneHref}`}>{PROFILE.phone}</a>
           <a href="https://me.fedder.dev">me.fedder.dev</a>
           <a href={PROFILE.githubUrl}>{withoutProtocol(PROFILE.githubUrl)}</a>
-          <a href={PROFILE.linkedinUrl}>{withoutProtocol(PROFILE.linkedinUrl)}</a>
+          <a className="screen-only" href={PROFILE.linkedinUrl}>
+            {withoutProtocol(PROFILE.linkedinUrl)}
+          </a>
         </p>
 
         <ResumeSection title="Experience">
@@ -78,13 +90,15 @@ export default function Resume() {
             <article key={company}>
               <div className="resume-heading">
                 <h3>
-                  {role}, {company}
+                  {role} <span>— {company}</span>
                 </h3>
                 <p>{period}</p>
               </div>
               <ul>
                 {bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
+                  <li key={bullet}>
+                    <Bold text={bullet} />
+                  </li>
                 ))}
               </ul>
             </article>
@@ -95,27 +109,29 @@ export default function Resume() {
           <Lines list={RESUME_PROJECTS} />
         </ResumeSection>
 
-        <ResumeSection title="Skills">
+        <ResumeSection title="Education">
+          <div className="resume-heading">
+            <h3>{EDUCATION.school}</h3>
+            <p>{EDUCATION.location}</p>
+          </div>
+          <p>
+            {EDUCATION.degree}, {EDUCATION.graduation}. {EDUCATION.gwa}
+          </p>
+          {EDUCATION.awards.map((award) => (
+            <p key={award}>{award}</p>
+          ))}
+        </ResumeSection>
+
+        <ResumeSection title="Activities">
+          <Lines list={ACTIVITIES} />
+        </ResumeSection>
+
+        <ResumeSection title="Technical Skills">
           {SKILL_GROUPS.map(({ label, items }) => (
             <p key={label}>
               <strong>{label}:</strong> {items.join(", ")}
             </p>
           ))}
-        </ResumeSection>
-
-        <ResumeSection title="Education">
-          <div className="resume-heading">
-            <h3>{EDUCATION.school}</h3>
-            <p>{EDUCATION.graduation}</p>
-          </div>
-          <p>
-            {EDUCATION.degree}. {EDUCATION.gwa}
-          </p>
-          <p>{EDUCATION.awards}</p>
-        </ResumeSection>
-
-        <ResumeSection title="Competitions">
-          <Lines list={ACTIVITIES} />
         </ResumeSection>
       </main>
     </>

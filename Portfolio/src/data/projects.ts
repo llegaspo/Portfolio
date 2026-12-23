@@ -153,18 +153,18 @@ export const PROJECTS: Project[] = [
     group: "work",
     line: "Mobile car repair site",
     summary:
-      "A mobile car scratch and dent repair service in Sydney. I improved its pages on phones and connected its lead forms to a CRM.",
+      "A mobile car scratch and dent repair service in Sydney. I built its site and connected its lead forms to a CRM.",
     role: "Software engineer",
     madeFor: "iSupply Group",
     background:
-      "Customers ask for repairs through forms on the site. The pages needed to work better on phones, and the requests needed to go into the company’s CRM.",
+      "Customers ask for repairs through forms on the site. Each request needed to go into the company’s CRM.",
     did: [
-      "Improved the main service pages on phones.",
+      "Built the site, with service pages that work well on phones.",
       "Connected the lead forms to the CRM.",
       "Wrote the structured data code, so the site didn’t need a paid plugin for it.",
     ],
     hardest:
-      "The site needed better SEO and lead forms, but more plugins would have weighed it down. I wrote a small piece of custom code for each job.",
+      "The site needed good SEO and lead forms, but more plugins would have weighed it down. I wrote a small piece of custom code for each job.",
     builtWith: ["WordPress", "PHP", "JavaScript", "CSS"],
     image: {
       src: "/work/scratch-hq-1600.webp",

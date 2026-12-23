@@ -81,6 +81,12 @@ test("resume text is short and has no common signs of AI writing", () => {
   for (const { company, bullets } of EXPERIENCES) expect(bullets.length, company).toBeLessThanOrEqual(7);
 });
 
+test("Jed built Scratch HQ, and every page says so", () => {
+  const scratch = projects.getProject("scratch-hq")!;
+  expect(scratch.summary).toMatch(/I built/);
+  expect(JSON.stringify([scratch, EXPERIENCES])).not.toMatch(/improved/i);
+});
+
 test("the next project goes through every page once", () => {
   const seen = new Set<string>();
   let id = "isupply-displays";
