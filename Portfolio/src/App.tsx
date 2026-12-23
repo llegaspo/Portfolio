@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import ScrollKeeper from "./components/layout/scrollKeeper";
 import Home from "./pages/home";
 import Github from "./pages/github";
 import Contact from "./pages/contact";
@@ -8,14 +9,17 @@ import NotFound from "./pages/notFound";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/github" element={<Github />} />
-      <Route path="/contact" element={<Contact />} />
-      <Route path="/resume" element={<Resume />} />
-      <Route path="/project/:id" element={<ProjectDetails />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <>
+      <ScrollKeeper />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/github" element={<Github />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/resume" element={<Resume />} />
+        <Route path="/project/:id" element={<ProjectDetails />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 

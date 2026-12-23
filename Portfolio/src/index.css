@@ -1,51 +1,1022 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  /* Inter carries everything; mono is seasoning — dates, tech lists,
-     small meta labels, and the typing line. */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Jeepney colors. The drawing itself uses a brighter red, #cf1f2c. */
+  --color-jeep-red: #b71523;
+  --color-jeep-blue: #1746a8;
+  --color-jeep-yellow: #ffc814;
+  --color-jeep-green: #08794b;
+  --color-jeep-brown: #7a3d00;
+  --color-ink: #1b1830;
+  --color-sky-pale: #cbe9f2;
+  --color-butter: #ffe9a3;
+  --color-road: #312f40;
 
-  --color-ink-950: #06090f;
-  --color-ink-900: #0b1119;
-  --color-ink-850: #0e1521;
-  --color-ink-800: #131b26;
-  --color-ink-700: #1c2634;
-
-  --color-accent-200: #c2d8ff;
-  --color-accent-300: #93b8ff;
-  --color-accent-400: #5b9dff;
-  --color-accent-500: #3b82f6;
-  --color-accent-600: #2563eb;
-
-  --text-display: clamp(2.5rem, 8vw, 4.5rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.04em;
+  --font-sign: "Passion One", Impact, sans-serif;
+  --font-read: "Cabin", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    /* Keeps links reached by keyboard clear of the road on the home page. */
+    scroll-padding-bottom: 90px;
   }
 
   body {
-    background-color: var(--color-ink-950);
-    color: #94a3b8;
+    background-color: #fff;
+    color: var(--color-ink);
+    font: 500 1.125rem/1.45 var(--font-read);
     -webkit-font-smoothing: antialiased;
+
+    @media (width > 900px) {
+      font-size: 1.1875rem;
+    }
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-400);
+    outline: 4px solid var(--color-ink);
     outline-offset: 3px;
-    border-radius: 3px;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-accent-400) 30%, transparent);
-    color: #fff;
+    background-color: var(--color-jeep-yellow);
+    color: var(--color-ink);
   }
+}
+
+@layer components {
+  .button {
+    display: inline-block;
+    padding: 15px 26px;
+    border-radius: 5px;
+    background: var(--color-jeep-red);
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .button-plain {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .button-outline {
+    padding: 13px 24px;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .blink {
+    animation: blink 5s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* First screen. Phones and tablets stack everything, with the jeepney at the
+     bottom. Wider screens put the jeepney beside the text. */
+  .first {
+    --road: 74px;
+    position: relative;
+    overflow: hidden;
+    padding: 26px 18px calc(var(--road) + 41vw);
+    background: var(--color-sky-pale);
+  }
+
+  .first-hills {
+    position: absolute;
+    bottom: var(--road);
+    left: 0;
+    width: 100%;
+    height: 120px;
+  }
+
+  .first-road {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--road);
+    border-top: 10px solid #e4e2ea;
+    background: var(--color-road);
+  }
+
+  .first-text {
+    position: relative;
+  }
+
+  .first-text h1 {
+    color: var(--color-jeep-blue);
+    font: 400 min(17.5vw, 104px) / 0.86 var(--font-sign);
+  }
+
+  .first-text > p {
+    margin: 12px 0 14px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+
+  .first-text dl {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 4px 14px;
+    margin-bottom: 18px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .first-text dt {
+    color: var(--color-jeep-red);
+    font-weight: 700;
+  }
+
+  .first .button {
+    flex: auto;
+    max-width: 260px;
+    padding-inline: 8px;
+    text-align: center;
+  }
+
+  .first-note {
+    position: relative;
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .first-note svg {
+    display: none;
+  }
+
+  .first-jeepney {
+    position: absolute;
+    bottom: 26px;
+    left: 6vw;
+    width: 88vw;
+    animation: drive-in 1.3s cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  }
+
+  .first-jeepney svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  @media (width > 900px) {
+    .first {
+      --road: max(110px, 15svh);
+      --jeepney: min(50vw, 104svh, 730px);
+      --edge: max(32px, calc(50vw - 568px));
+      height: 100svh;
+      min-height: 600px;
+      padding: 0;
+    }
+
+    .first-hills {
+      height: 24svh;
+    }
+
+    .first-text {
+      position: absolute;
+      top: min(8.5svh, 84px);
+      left: var(--edge);
+      width: min(560px, 46vw);
+    }
+
+    .first-text h1 {
+      font-size: min(8.2vw, 15.2svh, 126px);
+    }
+
+    .first-text > p {
+      margin: min(2.6svh, 22px) 0;
+      font-size: clamp(20px, 3.1svh, 27px);
+    }
+
+    .first-text dl {
+      gap: 5px 18px;
+      margin-bottom: min(3.4svh, 30px);
+      font-size: clamp(17px, 2.2svh, 19px);
+    }
+
+    .first .button {
+      flex: none;
+      padding-inline: 26px;
+    }
+
+    .first-note {
+      position: absolute;
+      right: max(20px, calc(50vw - 600px));
+      bottom: calc(var(--road) - 58px + 0.42 * var(--jeepney));
+      width: 330px;
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .first-note strong {
+      display: block;
+      margin-bottom: 5px;
+      font: 400 27px/1 var(--font-sign);
+    }
+
+    .first-note svg {
+      display: block;
+      margin: 6px 0 0 60px;
+    }
+
+    .first-jeepney {
+      right: max(20px, calc(50vw - 640px));
+      bottom: calc(var(--road) - 58px);
+      left: auto;
+      width: var(--jeepney);
+    }
+  }
+
+  /* Home page sections */
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 18px;
+
+    @media (width > 900px) {
+      padding: 0 32px;
+    }
+  }
+
+  .band {
+    padding: 56px 0;
+
+    @media (width > 900px) {
+      padding: 84px 0;
+    }
+  }
+
+  .band-butter {
+    background: var(--color-butter);
+  }
+
+  .band :is(h1, h2, h3),
+  .more-name {
+    font-family: var(--font-sign);
+    font-weight: 400;
+    line-height: 0.95;
+  }
+
+  .band h2 {
+    margin-bottom: 20px;
+    font-size: clamp(44px, 5vw, 66px);
+
+    @media (width > 900px) {
+      margin-bottom: 30px;
+    }
+  }
+
+  /* :where keeps this easy to override, as the list names do. */
+  .band a:where(:not(.button)) {
+    color: var(--color-jeep-blue);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .jobs li {
+    padding: 15px 0 17px;
+    border-top: 3px solid var(--color-ink);
+
+    @media (width > 900px) {
+      display: grid;
+      grid-template-columns: 210px 300px 1fr;
+      gap: 0 28px;
+      align-items: baseline;
+      padding: 20px 0 22px;
+    }
+  }
+
+  .jobs h3 {
+    color: var(--color-jeep-blue);
+    font-size: 33px;
+  }
+
+  .jobs li > p:last-child {
+    margin-top: 5px;
+  }
+
+  .jobs-dates {
+    color: var(--color-jeep-red);
+    font-weight: 700;
+  }
+
+  .best {
+    display: grid;
+    gap: 34px;
+
+    @media (width > 900px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 46px 40px;
+    }
+  }
+
+  .best-picture {
+    display: block;
+    overflow: hidden;
+    background: #3a3940;
+  }
+
+  .best-picture img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.3s;
+  }
+
+  .best-picture:hover img {
+    transform: scale(1.03);
+  }
+
+  .best h3 {
+    margin: 12px 0 3px;
+    color: var(--color-jeep-red);
+    font-size: 34px;
+  }
+
+  .best article > p {
+    max-width: 34em;
+    margin-bottom: 6px;
+  }
+
+  .best-links {
+    display: flex;
+    gap: 22px;
+  }
+
+  .best-links a {
+    padding: 6px 0;
+  }
+
+  @media (width > 900px) {
+    .best h3 {
+      margin-top: 16px;
+      font-size: 38px;
+    }
+
+    .best article:first-child {
+      display: grid;
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-columns: 1.55fr 1fr;
+      grid-column: 1 / -1;
+      column-gap: 40px;
+    }
+
+    .best article:first-child .best-picture {
+      grid-row: 1 / 5;
+    }
+
+    .best article:first-child h3 {
+      align-self: end;
+      font-size: 52px;
+    }
+
+    .best article:first-child > p {
+      font-size: 21px;
+    }
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 38px 28px;
+
+    @media (width > 1100px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  [data-color="blue"] { --group: var(--color-jeep-blue); }
+  [data-color="red"] { --group: var(--color-jeep-red); }
+  [data-color="green"] { --group: var(--color-jeep-green); }
+  [data-color="brown"] { --group: var(--color-jeep-brown); }
+
+  .more h3 {
+    padding: 12px 14px 9px;
+    background: var(--group);
+    color: #fff;
+    font-size: 24px;
+    white-space: nowrap;
+  }
+
+  .more li {
+    padding: 15px 0 14px;
+    border-bottom: 2px solid #dcdae4;
+  }
+
+  .more .more-name {
+    display: block;
+    color: var(--group);
+    font-size: 28px;
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .more .more-name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .more li p {
+    margin: 1px 0 2px;
+    line-height: 1.35;
+  }
+
+  .more .more-status {
+    color: #57536b;
+    font-weight: 700;
+  }
+
+  .facts {
+    display: grid;
+    gap: 36px 60px;
+    margin-top: 52px;
+
+    @media (width > 900px) {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 74px;
+    }
+  }
+
+  .facts h2 {
+    margin-bottom: 12px;
+    font-size: 42px;
+  }
+
+  .facts dl > div {
+    display: grid;
+    grid-template-columns: 8.2em 1fr;
+    padding: 4px 0;
+  }
+
+  .facts dt {
+    font-weight: 700;
+  }
+
+  /* Contact */
+  .contact {
+    background: var(--color-sky-pale);
+  }
+
+  .contact :is(h1, h2) {
+    margin-bottom: 12px;
+    color: var(--color-jeep-blue);
+    font-size: clamp(50px, 7vw, 92px);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .contact-intro {
+    max-width: 38em;
+    margin: 0 auto 30px;
+    font-size: 21px;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 16px 20px;
+    max-width: 680px;
+    margin: 0 auto;
+
+    @media (width > 600px) {
+      grid-template-columns: 1fr 1fr;
+
+      > :nth-child(n + 3) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  .contact-form label {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+
+  .contact-form :is(input, textarea) {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid var(--color-ink);
+    border-radius: 5px;
+    background: #fff;
+    resize: vertical;
+  }
+
+  .contact-form .button {
+    justify-self: start;
+    cursor: pointer;
+  }
+
+  .contact-form .button[aria-disabled="true"] {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .contact-form [role="status"] {
+    min-height: 1.45em;
+    font-weight: 700;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 34px;
+    margin-top: 22px;
+  }
+
+  .contact-links li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .contact-links button {
+    padding: 4px 12px;
+    border: 2px solid var(--color-ink);
+    border-radius: 5px;
+    background: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Every page except home */
+  .topbar {
+    border-bottom: 3px solid var(--color-ink);
+    background: #fff;
+  }
+
+  .topbar .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 12px;
+  }
+
+  .topbar-home {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--color-jeep-blue);
+    font: 400 28px/1 var(--font-sign);
+  }
+
+  .topbar-home svg {
+    width: 84px;
+  }
+
+  .topbar nav {
+    display: flex;
+    gap: 4px;
+    margin-inline: -10px;
+  }
+
+  .topbar nav a {
+    padding: 6px 10px;
+    font-weight: 700;
+  }
+
+  .topbar a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .topbar nav a[aria-current] {
+    background: var(--color-jeep-yellow);
+  }
+
+  .band h1 {
+    color: var(--color-jeep-blue);
+    font-size: clamp(50px, 7vw, 92px);
+    text-wrap: balance;
+  }
+
+  .page-intro {
+    max-width: 34em;
+    margin: 12px 0 24px;
+    font-size: 21px;
+    text-wrap: pretty;
+
+    @media (width > 900px) {
+      font-size: 24px;
+      line-height: 1.35;
+    }
+  }
+
+  /* Project pages */
+  .project {
+    @media (width > 900px) {
+      padding-top: 56px;
+    }
+  }
+
+  .project h1 {
+    color: var(--color-jeep-red);
+  }
+
+  .project h2 {
+    margin: 0 0 12px;
+    font-size: 36px;
+  }
+
+  .project-status {
+    color: #57536b;
+    font-weight: 700;
+  }
+
+  .project-picture,
+  .project-panel {
+    width: 100%;
+    margin: 30px 0 40px;
+  }
+
+  .project-picture {
+    height: auto;
+    border: 3px solid var(--color-ink);
+  }
+
+  .project-panel {
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+    background: var(--group);
+  }
+
+  .project-panel svg {
+    width: clamp(140px, 22vw, 260px);
+  }
+
+  .project-facts {
+    display: grid;
+    gap: 36px 60px;
+
+    @media (width > 900px) {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  .project-description {
+    margin-bottom: 36px;
+  }
+
+  .project-built {
+    margin-bottom: 36px;
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+
+  .project-built li + li {
+    margin-top: 6px;
+  }
+
+  .project-built li::marker {
+    color: var(--color-jeep-red);
+  }
+
+  .project-all {
+    margin-top: 28px;
+  }
+}
+
+@layer components {
+  /* GitHub */
+  .github section {
+    margin-top: 48px;
+  }
+
+  .github h2 small {
+    color: #57536b;
+    font-size: 0.6em;
+  }
+
+  .github-profile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    align-items: center;
+  }
+
+  .contributions {
+    display: flex;
+    gap: 3px;
+    margin-top: 14px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+  }
+
+  .contributions > div {
+    display: grid;
+    gap: 3px;
+    align-content: start;
+  }
+
+  .contributions > div > div {
+    width: 13px;
+    height: 13px;
+  }
+
+  .repos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 0 28px;
+  }
+
+  .repos article {
+    padding: 15px 0 14px;
+    border-top: 2px solid #dcdae4;
+  }
+
+  .repos h3 {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  .github .repos h3 a {
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .github .repos h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .repos-details {
+    color: #57536b;
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Résumé */
+  .resume {
+    max-width: 884px;
+    margin: 0 auto;
+    padding: 40px 18px 72px;
+
+    @media (width > 900px) {
+      padding-inline: 32px;
+    }
+  }
+
+  .resume h1 {
+    margin: 36px 0 8px;
+    color: var(--color-jeep-blue);
+    font: 400 clamp(44px, 7vw, 66px) / 0.95 var(--font-sign);
+  }
+
+  .resume h2 {
+    margin: 34px 0 12px;
+    padding-bottom: 5px;
+    border-bottom: 3px solid var(--color-ink);
+    font: 400 32px/1 var(--font-sign);
+  }
+
+  .resume h3 {
+    font-weight: 700;
+  }
+
+  .resume a:not(.button) {
+    color: var(--color-jeep-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+  }
+
+  .resume-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    justify-content: space-between;
+  }
+
+  .resume-heading > p {
+    color: var(--color-jeep-red);
+    font-weight: 600;
+  }
+
+  .resume article + article {
+    margin-top: 22px;
+  }
+
+  .resume ul {
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+
+  .resume li {
+    margin-top: 5px;
+  }
+
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+
+  @media print {
+    .topbar,
+    .resume .button-row {
+      display: none;
+    }
+
+    .resume,
+    .resume :is(h1, h2, h3, p, a:not(.button)) {
+      color: #000;
+    }
+
+    .resume {
+      max-width: none;
+      padding: 0;
+      font-size: 10pt;
+      line-height: 1.32;
+    }
+
+    .resume h1 {
+      margin: 0 0 3pt;
+      font: 700 20pt/1.1 var(--font-read);
+    }
+
+    .resume h2 {
+      margin: 10pt 0 5pt;
+      padding-bottom: 2pt;
+      border-bottom-width: 1pt;
+      font: 700 12pt/1.2 var(--font-read);
+      break-after: avoid;
+    }
+
+    .resume a:not(.button) {
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .resume-contact {
+      gap: 0 12pt;
+    }
+
+    /* A job's heading stays with its first bullet. */
+    .resume-heading {
+      break-after: avoid;
+    }
+
+    .resume li {
+      margin-top: 2pt;
+      break-inside: avoid;
+    }
+
+    .resume article + article {
+      margin-top: 7pt;
+    }
+  }
+}
+
+@layer components {
+  /* The road at the bottom of the home page */
+  .home {
+    --bar: 70px;
+
+    @media (width > 900px) {
+      --bar: 78px;
+    }
+  }
+
+  /* Room for the road, so it never covers the last links. */
+  .home .contact {
+    padding-bottom: calc(56px + var(--bar));
+  }
+
+  .road {
+    position: fixed;
+    z-index: 50;
+    inset: auto 0 0;
+    height: var(--bar);
+    transition: transform 0.35s;
+  }
+
+  .road[aria-hidden="true"] {
+    transform: translateY(110%);
+  }
+
+  .road ul {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    height: 32px;
+    padding: 0 4px;
+    border-top: 2px solid var(--color-ink);
+    background: #fff;
+    text-align: center;
+  }
+
+  .road a {
+    display: inline-block;
+    padding: 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 30px;
+    white-space: nowrap;
+
+    @media (width > 374px) {
+      padding: 0 8px;
+    }
+  }
+
+  .road a:hover {
+    text-decoration: underline;
+  }
+
+  .road a[aria-current] {
+    background: var(--color-jeep-yellow);
+  }
+
+  .road-strip {
+    position: relative;
+    height: calc(var(--bar) - 32px);
+    overflow: hidden;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--color-jeep-yellow) 0 34px,
+        transparent 34px 74px
+      )
+      0 calc(100% - 4px) / 100% 4px no-repeat var(--color-road);
+  }
+
+  .road-jeepney {
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: 80px;
+    margin-left: -40px;
+  }
+
+  .road-jeepney svg {
+    display: block;
+    width: 100%;
+  }
+
+  @media (width > 900px) {
+    .road ul {
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0 5vw;
+    }
+
+    .road a {
+      padding: 0 14px;
+      font-size: 17px;
+    }
+
+    .road-jeepney {
+      bottom: 5px;
+      width: 98px;
+      margin-left: -49px;
+    }
+  }
+}
+
+@keyframes blink {
+  0%, 95%, 100% { transform: none; }
+  97% { transform: scaleY(0.1); }
+}
+
+@keyframes drive-in {
+  from { transform: translateX(70vw); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -61,11 +1032,3 @@
     transition-duration: 0.001ms !important;
   }
 }
-
-@keyframes caret-blink {
-  0%, 45%  { opacity: 1; }
-  50%, 95% { opacity: 0; }
-  100%     { opacity: 1; }
-}
-
-.animate-caret { animation: caret-blink 1.05s steps(1, end) infinite; }

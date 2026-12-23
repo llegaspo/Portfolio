@@ -15,9 +15,7 @@ type ApiResponse = ServerResponse<IncomingMessage> & {
 type ApiHandler = (req: ApiRequest, res: ApiResponse) => Promise<unknown>;
 
 const apiRoutes = {
-  "/api/competitions": "./api/competitions.js",
   "/api/github": "./api/github.js",
-  "/api/projects": "./api/projects.js",
 } as const;
 
 function localApiPlugin() {

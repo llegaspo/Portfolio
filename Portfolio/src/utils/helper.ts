@@ -7,10 +7,11 @@ export const formatDate = (dateString: string) => {
   }).format(date);
 };
 
-export const getThemeColor = (count: number) => {
-  if (count === 0) return "rgba(19, 27, 38, 0.6)";
-  if (count <= 2) return "#1e3a8a";
-  if (count <= 5) return "#2563eb";
-  if (count <= 10) return "#5b9dff";
-  return "#c2d8ff";
+/** From no contributions to most. */
+export const contributionColor = (count: number) => {
+  if (count === 0) return "#e4e2ea";
+  if (count <= 2) return "#bcd0f5";
+  if (count <= 5) return "#6d93e0";
+  if (count <= 10) return "#1746a8";
+  return "#0d2c6e";
 };
